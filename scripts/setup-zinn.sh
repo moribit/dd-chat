@@ -1,14 +1,13 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-base=6e9a53fb314ff2bf6ff8b4e3860255fcd7003307
+revision=759525e4ebb18d5b664ac73d4193b6e04e10e6e3
 if [ -d deps/zinn/.git ]; then
     printf '%s\n' 'Zinn checkout already exists; preserving local changes.'
-    test -f deps/zinn/src/recurrent.zig || { printf '%s\n' 'Apply patches/zinn-recurrent.patch on a branch based on the documented revision.'; exit 1; }
+    test -f deps/zinn/src/recurrent.zig || { printf '%s\n' "Checkout Zinn revision $revision in deps/zinn."; exit 1; }
     exit 0
 fi
 mkdir -p deps
-git clone https://github.com/moribit/zinn.git deps/zinn
-git -C deps/zinn switch -c feat/recurrent-inference "$base"
-git -C deps/zinn apply ../../patches/zinn-recurrent.patch
-printf '%s\n' 'Applied the local Zinn extension. No remote branches changed.'
+git clone --no-checkout https://github.com/moribit/zinn.git deps/zinn
+git -C deps/zinn checkout --detach "$revision"
+printf '%s\n' 'Checked out the pinned published Zinn revision.'

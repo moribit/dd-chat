@@ -8,7 +8,7 @@ The first executable pipeline trains a character GRU, exports INT8 weights and g
 
 ## Quick start
 
-Zig **0.17.0** is the verified version. Setup downloads public Zinn once and applies the local feature-branch patch; the executable itself requires no network.
+Zig **0.17.0** is the verified version. Setup downloads public Zinn once at the pinned published revision; the executable itself requires no network.
 
 ```sh
 sh scripts/setup-zinn.sh
@@ -64,7 +64,7 @@ The pilot contains 175 explicitly authored conversations, with semantic families
 
 [Research](docs/research.md) audits pinned current Zinn and [pico-chat](https://github.com/VMelville/pico-chat) sources. pico-chat inspired the size question; its code/weights were not transplanted and its unpublished training details are not assumed.
 
-Generic GRU, model loading, integer math, LUTs and state are added only in the independent Zinn checkout on `feat/recurrent-inference`. Existing Dense/CNN/checkpoint formats remain unchanged. Until upstream publication, [the patch](patches/zinn-recurrent.patch) and setup script reproduce those changes without merging/pushing Zinn main. [Model format](docs/model-format.md) links the authoritative specification in Zinn.
+Generic GRU, model loading, integer math, LUTs and state are implemented in Zinn and published on its main branch. Existing Dense/CNN/checkpoint formats remain unchanged. The setup script pins [Zinn commit `759525e`](https://github.com/moribit/zinn/commit/759525e4ebb18d5b664ac73d4193b6e04e10e6e3). [The original patch](patches/zinn-recurrent.patch) remains as a record of the initial extension. [Model format](docs/model-format.md) links the authoritative specification in Zinn.
 
 The [portable C example](examples/portable-c/) wraps the optional Zinn C backend; its greedy outputs match Zig for ASCII probes. [ESP-IDF sample](examples/esp-idf/) embeds immutable weights in Flash. ESP-IDF and ESP32-S3 hardware were unavailable, so target compilation,30 tokens/s,200 ms latency and power targets remain unverified. [Integration guide](docs/integration.md) covers memory ownership, cancellation and Deep Sleep state/history strategies. No Mo-Bus integration or pet growth system is included.
 
