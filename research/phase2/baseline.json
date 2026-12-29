@@ -1,0 +1,18 @@
+{
+  "baseline_commit": "6c9228f7df4a4f4fdca11cba36fc9313de7f5458",
+  "tag": "phase1-baseline",
+  "models": {
+    "models/gru64.zinn": "384ad8eadbbfc21781fd3113c91c2ed58e9da6040ce591818219fa28b9cbe660",
+    "models/gru32.zinn": "eadd1ac1b5f82c39df8ff3b94548bbb5bdb11400f3eff1e4e9ad8db1db8764a3",
+    "models/gru128.zinn": "3de741cf82f6d768d3c5d7bdc4c35de4e1087fe85b6f367b93320a55679828b8"
+  },
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "zinn_commit": "759525e4ebb18d5b664ac73d4193b6e04e10e6e3",
+  "unchanged_paths": [
+    "models/",
+    "benchmarks/gru32-*",
+    "benchmarks/gru64-*",
+    "benchmarks/gru128-*",
+    "datasets/samples/pilot.jsonl"
+  ]
+}

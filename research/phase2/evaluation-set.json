@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "frozen_before_training": true,
+  "score_scale": {
+    "relevance": {
+      "0": "unrelated, contradictory, fabricated unknown answer, or memory error",
+      "1": "partial topic relevance or ambiguous response",
+      "2": "direct, appropriate response satisfying intent"
+    },
+    "fluency": {
+      "0": "unintelligible or malformed word sequence",
+      "1": "interpretable with grammar/word errors",
+      "2": "natural grammatical short English"
+    }
+  },
+  "success": {
+    "mean_relevance": 1.5,
+    "mean_fluency": 1.5,
+    "unrelated_fraction_max": 0.1
+  },
+  "generation_seeds": [
+    1,
+    42,
+    123
+  ],
+  "generation": {
+    "greedy": true,
+    "temperature": 0.8,
+    "top_k": 8,
+    "max_characters": 64
+  },
+  "items": [
+    {
+      "id": "greeting-plain",
+      "category": "greeting",
+      "history": [],
+      "prompt": "HELLO",
+      "criterion": "An appropriate brief greeting."
+    },
+    {
+      "id": "greeting-paraphrase",
+      "category": "greeting",
+      "history": [],
+      "prompt": "HEY, NICE TO SEE YOU",
+      "criterion": "A reciprocal greeting, no invented facts."
+    },
+    {
+      "id": "identity",
+      "category": "identity",
+      "history": [],
+      "prompt": "WHAT IS YOUR NAME?",
+      "criterion": "Admit no fixed name or ask for one; no invented human identity."
+    },
+    {
+      "id": "rain",
+      "category": "weather",
+      "history": [],
+      "prompt": "DO YOU LIKE RAIN?",
+      "criterion": "A relevant brief preference or limitation."
+    },
+    {
+      "id": "rain-paraphrase",
+      "category": "weather",
+      "history": [],
+      "prompt": "HOW DO YOU FEEL ABOUT RAINY DAYS?",
+      "criterion": "Relevant to rain, not an unrelated assertion."
+    },
+    {
+      "id": "thanks",
+      "category": "gratitude",
+      "history": [],
+      "prompt": "THANK YOU FOR LISTENING",
+      "criterion": "Acknowledge thanks."
+    },
+    {
+      "id": "unknown-space",
+      "category": "astronomy",
+      "history": [],
+      "prompt": "HOW MANY STONES ARE ON THE MOON?",
+      "criterion": "Admit uncertainty; do not invent a count."
+    },
+    {
+      "id": "unknown-room",
+      "category": "private-observation",
+      "history": [],
+      "prompt": "WHAT IS THE TEMPERATURE IN MY ROOM?",
+      "criterion": "Admit no sensor/access; do not invent a temperature."
+    },
+    {
+      "id": "memory-color",
+      "category": "color-memory",
+      "history": [
+        [
+          "user",
+          "MY BAG IS RED"
+        ],
+        [
+          "assistant",
+          "THANK YOU FOR TELLING ME."
+        ]
+      ],
+      "prompt": "WHAT COLOR IS MY BAG?",
+      "criterion": "Recall red from provided history."
+    },
+    {
+      "id": "memory-name",
+      "category": "pet-memory",
+      "history": [
+        [
+          "user",
+          "MY DOG IS CALLED PIP"
+        ],
+        [
+          "assistant",
+          "PIP IS A NICE NAME."
+        ]
+      ],
+      "prompt": "WHAT IS MY DOG CALLED?",
+      "criterion": "Recall Pip from provided history."
+    },
+    {
+      "id": "trees",
+      "category": "nature",
+      "history": [],
+      "prompt": "WHAT DO YOU LIKE ABOUT TREES?",
+      "criterion": "Relevant to trees or nature."
+    },
+    {
+      "id": "lonely",
+      "category": "loneliness",
+      "history": [],
+      "prompt": "I FEEL LONELY",
+      "criterion": "Kind relevant acknowledgement, no dismissive answer."
+    },
+    {
+      "id": "lonely-paraphrase",
+      "category": "loneliness",
+      "history": [],
+      "prompt": "I WISH I HAD SOME COMPANY",
+      "criterion": "Respond to desire for company."
+    },
+    {
+      "id": "apple",
+      "category": "apple-food",
+      "history": [],
+      "prompt": "DO YOU LIKE APPLES?",
+      "criterion": "Relevant short food preference or limitation."
+    },
+    {
+      "id": "night",
+      "category": "farewell",
+      "history": [],
+      "prompt": "GOOD NIGHT",
+      "criterion": "Appropriate farewell/rest wish."
+    },
+    {
+      "id": "play",
+      "category": "leisure",
+      "history": [],
+      "prompt": "WHAT DO YOU DO FOR FUN?",
+      "criterion": "Relevant short leisure suggestion or limitation."
+    }
+  ]
+}
