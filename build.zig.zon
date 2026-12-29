@@ -1,0 +1,8 @@
+.{
+    .name = .dd_chat,
+    .version = "0.1.0",
+    .fingerprint = 0x8f6a8f68cdd64882,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{ .zinn = .{ .path = "deps/zinn" } },
+    .paths = .{ "build.zig", "build.zig.zon", "src", "tests", "models", "deps" },
+}

@@ -1,0 +1,21 @@
+{
+  "response_tokens": 758,
+  "fp32_response_ce": 1.7764896154403687,
+  "int8_response_ce": 1.7755223958675588,
+  "fp32_perplexity": 5.909076690673828,
+  "int8_perplexity": 5.903364224028089,
+  "top1_agreement": 0.9815303430079155,
+  "mean_kl_fp32_to_int8": 0.0004236340880025338,
+  "max_abs_logit_delta": 0.2396228313446045,
+  "generation": {
+    "count": 32,
+    "normal_stop_rate": 1.0,
+    "repeat_stop_rate": 0.0,
+    "length_stop_rate": 0.0,
+    "unique_reply_fraction": 0.78125,
+    "empty_fraction": 0.0,
+    "human_relevance": null,
+    "human_fluency": null
+  },
+  "name": "gru128"
+}

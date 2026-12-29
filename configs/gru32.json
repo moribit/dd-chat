@@ -1,0 +1,10 @@
+{
+  "name": "gru32",
+  "architecture": "gru",
+  "hidden": 32,
+  "seed": 42,
+  "epochs": 500,
+  "patience": 60,
+  "lr": 0.004,
+  "batch_size": 32
+}

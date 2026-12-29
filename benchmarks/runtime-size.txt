@@ -1,0 +1,17 @@
+.research/zinn-zig-kernel.o:
+Segment : 3096
+	Section (__TEXT, __text): 1488
+	Section (__TEXT, __cstring): 5
+	Section (__TEXT, __const): 1026
+	Section (__LD, __compact_unwind): 384
+	Section (__TEXT, __eh_frame): 192
+	total 3095
+total 3096
+.research/zinn-c-kernel.o:
+Segment : 2912
+	Section (__TEXT, __text): 1624
+	Section (__TEXT, __cstring): 5
+	Section (__TEXT, __const): 1026
+	Section (__LD, __compact_unwind): 256
+	total 2911
+total 2912

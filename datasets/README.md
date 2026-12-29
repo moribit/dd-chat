@@ -1,0 +1,5 @@
+# Authored pilot v1
+
+The committed JSONL contains explicitly authored English conversations (CC0-1.0), created for this project on 2026-12-30 with assistant authoring. No external dataset or pico-chat weights/text were imported. The generation conditions are in the project request: uppercase short daily conversation with a small companion. Records have source, license and semantic-family group IDs. No template Cartesian products or online generation are used. Reproduce the dataset by using this immutable file; SHA256 is recorded in each training report.
+
+`python -m training.dataset` reports deterministic seed-42 semantic-family splits (75/12.5/12.5 percent of groups). Related paraphrases and multi-turn records stay together. This avoids known family leakage, but cross-family lexical overlap remains; it is not a guarantee against every semantic similarity. Do not use evaluation prompts as training augmentation. This small pilot is insufficient evidence for conversational capability; the 1k/10k/50k/100k diverse-corpus studies remain open.

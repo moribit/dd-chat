@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-30",
+  "host": "macOS arm64 Apple M2",
+  "zig": "0.17.0",
+  "zinn_base": "6e9a53fb314ff2bf6ff8b4e3860255fcd7003307",
+  "zinn_feature_commit": "759525e",
+  "dd_chat_zig_tests": 6,
+  "zinn_unit_tests": 61,
+  "zinn_compile_fail_cases": 18,
+  "python_tests": 5,
+  "passes": [
+    "Zinn Debug and safe tests",
+    "XOR train-export-reference E2E",
+    "MNIST-shaped offline CNN INT8: 3/3",
+    "MNIST-shaped offline MLP INT4: 3/3",
+    "CartPole standalone safe tests",
+    "Zig/C/scalar Python full logit+state traces, 64 steps, three trained models and fixture",
+    "Optional C backend standalone checks",
+    "ASan/UBSan C parser/state/chat/trace checks",
+    "CLI reset/invalid options/empty/long/max-length checks",
+    "2-epoch training-export-smoke inference",
+    "GRU64 independent seed42 retrain produces identical model bytes",
+    "dependency binary patch reproduces exact committed Zinn tree"
+  ],
+  "unverified": [
+    "remote GitHub Actions",
+    "Linux execution",
+    "MPS training",
+    "ESP-IDF build",
+    "ESP32-S3 hardware",
+    "MCU timing, RAM high-water, stack high-water and power",
+    "blinded human conversation scoring"
+  ]
+}

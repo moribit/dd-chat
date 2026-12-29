@@ -1,0 +1,9 @@
+dd-chat
+dot dash chat
+
+Model: GRU64 INT8 (28328 bytes)
+Backend: Zinn
+Mode: Offline
+Workspace: 256 bytes, state: 128 bytes (included)
+Load+validate_ms: 0.043 Init+BOS_ms: 0.006
+benchmark host only: 9 x 1000 steps; min/median/max ns_per_token=5084/5117/5233; median_tokens_s=195392.0; checksum=-63659601; recurrent_macs_per_token=15424; workspace_bytes=256; lut_bytes=1026

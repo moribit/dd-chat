@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "tokenizer": "dd-chat-char-v1",
+  "format": "ZNR1-v1",
+  "models": [
+    {
+      "name": "gru32",
+      "hidden": 32,
+      "parameters": 9585,
+      "weight_bytes": 9344,
+      "file_bytes": 11304,
+      "state_bytes": 64,
+      "workspace_bytes": 128,
+      "macs": 4640,
+      "host_tokens_s": 561180.1,
+      "best_epoch": 127,
+      "sha256": "eadd1ac1b5f82c39df8ff3b94548bbb5bdb11400f3eff1e4e9ad8db1db8764a3",
+      "license": "CC0-1.0",
+      "status": "research pilot; conversational quality not achieved"
+    },
+    {
+      "name": "gru64",
+      "hidden": 64,
+      "parameters": 25265,
+      "weight_bytes": 24832,
+      "file_bytes": 28328,
+      "state_bytes": 128,
+      "workspace_bytes": 256,
+      "macs": 15424,
+      "host_tokens_s": 195392.0,
+      "best_epoch": 87,
+      "sha256": "384ad8eadbbfc21781fd3113c91c2ed58e9da6040ce591818219fa28b9cbe660",
+      "license": "CC0-1.0",
+      "status": "research pilot; conversational quality not achieved"
+    },
+    {
+      "name": "gru128",
+      "hidden": 128,
+      "parameters": 75057,
+      "weight_bytes": 74240,
+      "file_bytes": 80808,
+      "state_bytes": 256,
+      "workspace_bytes": 512,
+      "macs": 55424,
+      "host_tokens_s": 54726.9,
+      "best_epoch": 52,
+      "sha256": "3de741cf82f6d768d3c5d7bdc4c35de4e1087fe85b6f367b93320a55679828b8",
+      "license": "CC0-1.0",
+      "status": "research pilot; conversational quality not achieved"
+    }
+  ]
+}

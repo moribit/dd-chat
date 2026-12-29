@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-30",
+  "hardware": "Apple M2, MacBook Air, 16 GB RAM",
+  "os": "macOS arm64, Darwin 27.0.0",
+  "zig": "0.17.0",
+  "python": "3.15",
+  "torch": "2.16.0",
+  "numpy": "2.6.0",
+  "native_optimize": "fast",
+  "runtime_size_zig_optimize": "small, stripped",
+  "runtime_size_c": "Apple clang -Os",
+  "hardware_measurements": false,
+  "gru64_seed42_reexport_byte_identical": true
+}

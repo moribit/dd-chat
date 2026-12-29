@@ -1,0 +1,8 @@
+deps/zinn/portable-c/zinn_recurrent.c:23:zinn_model_open	16	static
+deps/zinn/portable-c/zinn_recurrent.c:39:zinn_workspace_size	0	static
+deps/zinn/portable-c/zinn_recurrent.c:40:zinn_context_init	16	static
+deps/zinn/portable-c/zinn_recurrent.c:44:zinn_context_reset	0	static
+deps/zinn/portable-c/zinn_recurrent.c:45:zinn_step	192	static
+deps/zinn/portable-c/zinn_recurrent.c:18:dot	0	static
+deps/zinn/portable-c/zinn_recurrent.c:60:zinn_state_save	0	static
+deps/zinn/portable-c/zinn_recurrent.c:64:zinn_state_restore	0	static

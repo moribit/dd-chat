@@ -1,0 +1,14 @@
+/.venv/
+/.research/
+/.zig-cache/
+/zig-out/
+/__pycache__/
+**/__pycache__/
+/runs/
+/models/*.pt
+*.pyc
+/deps/zinn/
+/examples/esp-idf/main/model.zinn
+/examples/esp-idf/build/
+/examples/esp-idf/sdkconfig
+/examples/esp-idf/sdkconfig.old

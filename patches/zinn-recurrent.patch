@@ -1,0 +1,754 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 01b51d4..cb83e91 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -38,6 +38,9 @@ jobs:
+             echo "Expected failing progress fixture"
+             exit 1
+           fi
++      - run: python3 portable-c/test.py
++        env:
++          SANITIZE: '1'
+       - run: zig build xor
+       - name: Cached training and live plain progress (offline)
+         run: bash tests/progress_cli.sh zig progress-cli-results
+diff --git a/.gitignore b/.gitignore
+index e785d5e..386b5a6 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -3,3 +3,5 @@ zig-out/
+ zig-pkg/
+ data/
+ .DS_Store
++
++__pycache__/
+diff --git a/README.md b/README.md
+index 089ca9d..dd279c6 100644
+--- a/README.md
++++ b/README.md
+@@ -28,6 +28,10 @@ The separate [WebAssembly demo](https://github.com/moribit/zinn-mnist-web) reuse
+ - Cached `zig build` workflows, independent integer reference checks and final ELF memory budgets.
+ - No mandatory Python, ML framework or C library. The bundled MIT-licensed ch32fun_zig provides board support only.
+ 
++## Experimental recurrent inference
++
++The additive [ZNR1 profile](docs/recurrent-format.md) supports a one-hot single-layer reset-after GRU with INT8 row-scaled weights, Q15 state, caller-owned workspace and an immutable byte loader. Existing Dense/CNN/checkpoint formats are unchanged. `zinn.recurrent` / `zinn_infer.recurrent` expose the Zig implementation. [portable-c](portable-c/) is an optional C99 backend with shared numerical vectors, not a required runtime dependency. No language vocabulary or application policy is embedded in Zinn. LSTM, projection, embedding and recurrent INT4 remain unimplemented.
++
+ ## Supported targets
+ 
+ | Target | Current status |
+diff --git a/build.zig.zon b/build.zig.zon
+index 028d8e4..03d0582 100644
+--- a/build.zig.zon
++++ b/build.zig.zon
+@@ -7,5 +7,5 @@
+         .path = "vendor/ch32fun_zig",
+         .lazy = true,
+     } },
+-    .paths = .{ "build.zig", "build.zig.zon", "build_support", "vendor", "src", "examples", "tests", "tools", "docs", "README.md", "README_ja.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "CHANGELOG.md", "LICENSE", ".github" },
++    .paths = .{ "build.zig", "build.zig.zon", "build_support", "vendor", "src", "portable-c", "examples", "tests", "tools", "docs", "README.md", "README_ja.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "CHANGELOG.md", "LICENSE", ".github" },
+ }
+diff --git a/docs/recurrent-format.md b/docs/recurrent-format.md
+new file mode 100644
+index 0000000..41d1a00
+--- /dev/null
++++ b/docs/recurrent-format.md
+@@ -0,0 +1,50 @@
++# ZNR1 recurrent inference profile v1
++
++This is a generic Zinn model format, independent of dd-chat. It coexists with the unchanged `ZINNf32\x01` training checkpoint v1. `.zinn` denotes either; loaders distinguish the magic. The new profile is deliberately bounded and specialized to one single-layer reset-after GRU plus linear head and a one-hot discrete input. Token semantics belong to the caller. No embedding, LSTM, projection, INT4 or arbitrary graph support is claimed. Unrecognized architectures, precision and flags are rejected rather than guessed.
++
++## Wire layout
++
++All integers little endian. No native structs, alignment padding or pointers on disk. Header is 32 bytes:
++
++| Offset | Type | Value |
++|---|---|---|
++|0|4 bytes|ASCII ZNR1|
++|4|u16|version 1|
++|6|u8|architecture 1: one-hot GRU, reset-after|
++|7|u8|weight precision 8|
++|8|u16|input/output vocabulary V, 2..256|
++|10|u16|hidden dimension H, 1..256|
++|12|u32|exact payload bytes|
++|16|16 bytes|reserved, all zero|
++
++Payload matrices, in order: input `[3H,V]`, recurrent `[3H,H]`, output `[V,H]`. Each row stores `u32 scale_Q20` (1..1048576), `i32 bias_Q12` (-16777216..16777216), then `columns` signed INT8 weights, zero point 0. Gate order r,z,n. Bias is separately retained for input and recurrent gates; candidate recurrent bias is multiplied by reset. Output rows carry head bias. No tokenizer or chat metadata is encoded. Rows include 8 bytes overhead. Total bytes = 32 + 3H(V+8) + 3H(H+8) + V(H+8). The exact size rejects trailing/truncated bytes. H,V bounds make all size arithmetic safe even on 32-bit targets. This profile requires size_t >=32 bits. Models are structurally validated, not authenticated; arbitrary bit corruption inside otherwise valid weights is not detected. Distribution checksums are an application concern.
++
++Model bytes remain immutable and live for the entire context lifetime. Unaligned Flash reads decode bytes explicitly. Workspace is `2H` aligned i16 elements (`4H` bytes), with current and next H-element states; logits are V caller-owned i32 values. Inference allocates nothing, uses no global mutable state, and supports independent contexts sharing a model. The caller must provide non-overlapping model/workspace/output buffers and valid initialized model/context objects. C context holds a pointer to caller's model; Zig holds its value. No weights are expanded into RAM.
++
++## Integer equations
++
++Q15 hidden state: i16 encoding /32768. Q12 gates, biases and logits: i32 /4096. Scales encode real weight per integer weight in Q20. `RS(x,n)` is nearest, ties away from zero, using an i64 intermediate. All n in this profile are positive. Define:
++
++```
++I[g] = input_bias[g] + RS(input_weight[g,token] * input_scale[g], 8)
++R[g] = recurrent_bias[g] + RS(sum(weight[g,j] * h[j]) * recurrent_scale[g], 23)
++r = sigmoid_Q15(I[r] + R[r])
++z = sigmoid_Q15(I[z] + R[z])
++n = tanh_Q15(I[n] + RS(r * R[n], 15))
++h_new = clamp_i16(RS((32768-z)*n + z*h, 15))
++logit[o] = output_bias[o] + RS(sum(output_weight[o,j]*h_new[j])*output_scale[o],23)
++```
++
++All gates read the complete old state before updating it. Tanh LUT is 513 i16 entries `round_even(tanh(i/64)*32767)`, i=0..512. Input Q12 is clamped in magnitude to 32768, floored to a multiple of 64 (no interpolation), then sign restored. Sigmoid uses `(32768+tanh_Q15(trunc_toward_zero(x/2)))/2` with positive integer division. LUTs are frozen source data, not computed in the embedded runtime. INT8 full range [-128,127] is accepted; host PTQ exports symmetric [-127,127]. Maximum dot accumulator magnitude is 256*32768*128=1073741824; after multiplication by max scale 2^20 it fits i64. Requantized gate contributions plus bounded biases fit i32; reset/update products fit i64. Recurrent clipping and LUT approximation are included in reference tests.
++
++For sampling, a separate generic 513 u16 LUT stores `round_even(exp(-i/64)*32767)` for i=0..512. It is only linked if a consumer uses it. Sampling policy is outside Zinn. Kernel LUT footprint remains 1026 bytes.
++
++## State persistence and suspension
++
++`save/restore` encodes H little-endian signed i16 values (2H bytes). It excludes scratch/next-state/logits. Save only between token steps. Applications must associate a snapshot with exact model content identity and tokenizer/session version; reject snapshots from a different model. Restore validates byte length, not model identity. For next-token generation after restore, save the logits or replay the final consumed token from the preceding snapshot; state alone cannot recover the already computed head output through the current public API. No background activity is required. Reset zeros state/workspace. Invalid token/output-buffer errors do not advance state. Model open fails before publishing a partially validated model.
++
++## Optional C backend
++
++`portable-c/zinn_recurrent.{h,c}` implements these equations in C99; Zig remains the reference engine. Caller supplies aligned i16 workspace and i32 logits. No heap, libc model parser, float math, mutable globals, board dependencies, or persistent pointers on disk. `memcpy/memset` are used; a freestanding target must supply them if its compiler does not inline them. C uses explicit signed-byte conversion and byte decoding rather than assuming host signed-char or native byte order. Backend is optional and not imported by Zig runtime.
++
++The committed four-state fixture and 64-step oracle vectors test every logit and state byte in Zig. `tools/recurrent_reference.py` is an independent host Python oracle; it is not shipped in embedded inference. Cross-language consumers should compare its binary traces with Zig/C over their exported models as well. C source LUT must remain equal to the Zig tanh LUT. Existing Dense/Conv numerical contract is unchanged.
+diff --git a/portable-c/CMakeLists.txt b/portable-c/CMakeLists.txt
+new file mode 100644
+index 0000000..a8020de
+--- /dev/null
++++ b/portable-c/CMakeLists.txt
+@@ -0,0 +1,5 @@
++cmake_minimum_required(VERSION 3.16)
++project(zinn_recurrent C)
++add_library(zinn_recurrent STATIC zinn_recurrent.c)
++target_include_directories(zinn_recurrent PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
++target_compile_features(zinn_recurrent PUBLIC c_std_99)
+diff --git a/portable-c/test.py b/portable-c/test.py
+new file mode 100644
+index 0000000..1651a26
+--- /dev/null
++++ b/portable-c/test.py
+@@ -0,0 +1,18 @@
++"""Standalone optional backend regression, no external Python packages."""
++import os,subprocess,sys,tempfile
++from pathlib import Path
++root=Path(__file__).resolve().parents[1]
++def run(args,**kw):return subprocess.run([str(x) for x in args],check=True,**kw)
++with tempfile.TemporaryDirectory() as tmp:
++    tmp=Path(tmp)
++    flags=["-fsanitize=address,undefined"] if os.environ.get("SANITIZE")=="1" else []
++    for name in ("trace","parser"):
++        run([os.environ.get("CC","cc"),"-std=c99","-O2","-Wall","-Wextra","-Werror","-pedantic",*flags,
++            "-I"+str(root/"portable-c"),root/"portable-c/tests"/(name+".c"),root/"portable-c/zinn_recurrent.c","-o",tmp/name])
++    model=root/"src/recurrent_fixture.zinn"
++    c=run([tmp/"trace",model],stdout=subprocess.PIPE).stdout
++    run([sys.executable,root/"tools/recurrent_reference.py",model,tmp/"oracle.bin"])
++    assert c==(tmp/"oracle.bin").read_bytes()==(root/"src/recurrent_vectors.bin").read_bytes()
++    run([tmp/"parser",model])
++    run([sys.executable,root/"tools/recurrent_lut.py"])
++print("Optional C backend: oracle/state/parser checks PASS")
+diff --git a/portable-c/tests/parser.c b/portable-c/tests/parser.c
+new file mode 100644
+index 0000000..b342492
+--- /dev/null
++++ b/portable-c/tests/parser.c
+@@ -0,0 +1,25 @@
++#include "zinn_recurrent.h"
++#include <assert.h>
++#include <stdio.h>
++#include <string.h>
++static uint8_t bytes[512*1024],original[512*1024];
++int main(int argc,char **argv) {
++    FILE *f;size_t n,i;zinn_model_t m;zinn_context_t ctx;int16_t ws[512];int32_t logits[256];
++    const size_t offsets[]={0,4,6,7,8,10,12,16};
++    if(argc!=2) return 2;
++    f=fopen(argv[1],"rb");assert(f);n=fread(bytes,1,sizeof(bytes),f);fclose(f);memcpy(original,bytes,n);
++    assert(zinn_model_open(&m,bytes,n)==ZINN_OK);
++    for(i=0;i<n;i++) { zinn_model_t bad;assert(zinn_model_open(&bad,bytes,i)==ZINN_INVALID_MODEL); }
++    for(i=0;i<sizeof(offsets)/sizeof(offsets[0]);i++) { zinn_model_t bad;bytes[offsets[i]]^=255;assert(zinn_model_open(&bad,bytes,n)==ZINN_INVALID_MODEL);memcpy(bytes,original,n); }
++    /* zero and excessive scale; excessive bias */
++    memset(bytes+32,0,4);assert(zinn_model_open(&m,bytes,n)==ZINN_INVALID_MODEL);memcpy(bytes,original,n);
++    memset(bytes+32,255,4);assert(zinn_model_open(&m,bytes,n)==ZINN_INVALID_MODEL);memcpy(bytes,original,n);
++    bytes[39]=127;assert(zinn_model_open(&m,bytes,n)==ZINN_INVALID_MODEL);memcpy(bytes,original,n);
++    assert(zinn_model_open(&m,bytes,n)==ZINN_OK);
++    assert(zinn_context_init(&ctx,&m,ws,1)==ZINN_INVALID_ARGUMENT);
++    assert(zinn_context_init(&ctx,&m,ws,sizeof(ws))==ZINN_OK);
++    assert(zinn_step(&ctx,1,logits,m.vocab-1)==ZINN_INVALID_ARGUMENT);
++    assert(zinn_state_save(&ctx,bytes,1)==ZINN_INVALID_ARGUMENT);
++    assert(zinn_state_restore(&ctx,bytes,1)==ZINN_INVALID_ARGUMENT);
++    return 0;
++}
+diff --git a/portable-c/tests/trace.c b/portable-c/tests/trace.c
+new file mode 100644
+index 0000000..ed6685a
+--- /dev/null
++++ b/portable-c/tests/trace.c
+@@ -0,0 +1,26 @@
++#include "zinn_recurrent.h"
++#include <assert.h>
++#include <stdio.h>
++#include <stdlib.h>
++static uint8_t data[512*1024];
++static void le32(int32_t v) { uint32_t x=(uint32_t)v;unsigned j;for(j=0;j<4;j++) putchar((int)(x>>(8*j)&255)); }
++int main(int argc,char **argv) {
++    FILE *f;size_t n,i,j;zinn_model_t m;zinn_context_t ctx,copy;int16_t ws[512],other[512];int32_t logits[256],check[256];uint8_t state[512];
++    if(argc!=2) return 2;
++    f=fopen(argv[1],"rb");if(!f) return 3;n=fread(data,1,sizeof(data),f);fclose(f);
++    assert(zinn_model_open(&m,data,n)==ZINN_OK);
++    assert(zinn_context_init(&ctx,&m,ws,sizeof(ws))==ZINN_OK);
++    assert(zinn_context_init(&copy,&m,other,sizeof(other))==ZINN_OK);
++    assert(zinn_step(&ctx,m.vocab,logits,m.vocab)==ZINN_INVALID_TOKEN);
++    for(i=0;i<64;i++) {
++        assert(zinn_step(&ctx,(uint32_t)((i*17+3)%m.vocab),logits,m.vocab)==ZINN_OK);
++        for(j=0;j<m.vocab;j++) le32(logits[j]);
++        assert(zinn_state_save(&ctx,state,(size_t)m.hidden*2)==ZINN_OK);fwrite(state,1,(size_t)m.hidden*2,stdout);
++        assert(zinn_state_restore(&copy,state,(size_t)m.hidden*2)==ZINN_OK);
++        assert(zinn_step(&copy,0,check,m.vocab)==ZINN_OK);
++    }
++    /* Transactional malformed-model errors leave previously opened model intact. */
++    for(i=0;i<n;i+= n/17+1) { zinn_model_t bad;assert(zinn_model_open(&bad,data,i)==ZINN_INVALID_MODEL); }
++    zinn_context_reset(&ctx);for(i=0;i<2*(size_t)m.hidden;i++) assert(ws[i]==0);
++    return 0;
++}
+diff --git a/portable-c/zinn_recurrent.c b/portable-c/zinn_recurrent.c
+new file mode 100644
+index 0000000..a96ebd4
+--- /dev/null
++++ b/portable-c/zinn_recurrent.c
+@@ -0,0 +1,67 @@
++/* Optional backend; numerical contract in ../docs/recurrent-format.md. */
++#include "zinn_recurrent.h"
++#include <string.h>
++static const int16_t tanh_lut[513]={
++0,512,1024,1535,2045,2555,3063,3570,4075,4578,5079,5577,6073,6566,7056,7542,8025,8505,8980,9452,9919,10382,10840,11294,11742,12186,12625,13058,13486,13908,14325,14737,15142,15542,15936,16324,16706,17081,17451,17815,18173,18524,18869,19208,19541,19868,20189,20503,20812,21114,21411,21701,21986,22264,22537,22804,23065,23320,23570,23815,24053,24287,24515,24738,24955,25168,25375,25578,25775,25968,26156,26339,26518,26693,26863,27029,27190,27348,27501,27650,27796,27937,28075,28210,28340,28468,28592,28712,28829,28943,29054,29162,29267,29369,29469,29565,29659,29750,29839,29925,30009,30090,30169,30246,30321,30393,30464,30532,30599,30663,30726,30787,30846,30903,30959,31013,31066,31117,31166,31215,31261,31306,31350,31393,31435,31475,31514,31552,31588,31624,31658,31692,31725,31756,31787,31817,31845,31873,31900,31927,31952,31977,32001,32024,32047,32069,32090,32111,32131,32150,32169,32187,32205,32222,32239,32255,32270,32286,32300,32315,32328,32342,32355,32367,32380,32391,32403,32414,32425,32435,32446,32455,32465,32474,32483,32492,32500,32508,32516,32524,32531,32539,32546,32553,32559,32565,32572,32578,32583,32589,32595,32600,32605,32610,32615,32619,32624,32628,32633,32637,32641,32645,32648,32652,32656,32659,32662,32666,32669,32672,32675,32677,32680,32683,32685,32688,32690,32693,32695,32697,32699,32701,32703,32705,32707,32709,32711,32713,32714,32716,32717,32719,32720,32722,32723,32725,32726,32727,32728,32730,32731,32732,32733,32734,32735,32736,32737,32738,32739,32740,32740,32741,32742,32743,32744,32744,32745,32746,32746,32747,32748,32748,32749,32749,32750,32750,32751,32751,32752,32752,32753,32753,32754,32754,32754,32755,32755,32756,32756,32756,32757,32757,32757,32758,32758,32758,32758,32759,32759,32759,32759,32760,32760,32760,32760,32761,32761,32761,32761,32761,32761,32762,32762,32762,32762,32762,32762,32763,32763,32763,32763,32763,32763,32763,32763,32764,32764,32764,32764,32764,32764,32764,32764,32764,32764,32764,32765,32765,32765,32765,32765,32765,32765,32765,32765,32765,32765,32765,32765,32765,32765,32765,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32766,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767,32767
++};
++static uint16_t u16le(const uint8_t *p) { return (uint16_t)((uint16_t)p[0]|(uint16_t)p[1]<<8); }
++static uint32_t u32le(const uint8_t *p) { return (uint32_t)p[0]|(uint32_t)p[1]<<8|(uint32_t)p[2]<<16|(uint32_t)p[3]<<24; }
++/* Arithmetic sign extension avoids implementation-defined uint32 -> int32. */
++static int32_t i32le(const uint8_t *p) { uint32_t x=u32le(p); return x<=INT32_MAX?(int32_t)x:(int32_t)(-1-(int64_t)(UINT32_MAX-x)); }
++static int32_t signed_byte(uint8_t x) { return x<128?(int32_t)x:(int32_t)x-256; }
++static int32_t shift(int64_t x,unsigned n) { uint64_t a=(uint64_t)(x<0?-x:x);int64_t y=(int64_t)((a+((uint64_t)1<<(n-1)))>>n);return (int32_t)(x<0?-y:y); }
++static int32_t tanh_q15(int32_t x) { int64_t a=x<0?-(int64_t)x:x; int32_t v=tanh_lut[(a>32768?32768:a)/64];return x<0?-v:v; }
++static int32_t sigmoid_q15(int32_t x) { return (32768+tanh_q15(x/2))/2; }
++static int32_t onehot(const uint8_t *base,size_t cols,size_t r,size_t token) {
++    const uint8_t *p=base+r*(8+cols);return i32le(p+4)+shift((int64_t)signed_byte(p[8+token])*u32le(p),8);
++}
++static int32_t dot(const uint8_t *base,size_t cols,size_t r,const int16_t *state) {
++    const uint8_t *p=base+r*(8+cols);int64_t sum=0;size_t i;
++    for(i=0;i<cols;i++) sum+=(int64_t)state[i]*signed_byte(p[8+i]);
++    return i32le(p+4)+shift(sum*u32le(p),23);
++}
++zinn_status_t zinn_model_open(zinn_model_t *m,const void *data,size_t size) {
++    const uint8_t *p=(const uint8_t *)data;size_t v,h,a,b,c,i,j;zinn_model_t tmp;
++    if(!m||!p||size<32) return ZINN_INVALID_MODEL;
++    if(memcmp(p,"ZNR1",4)||u16le(p+4)!=1||p[6]!=1||p[7]!=8) return ZINN_INVALID_MODEL;
++    v=u16le(p+8);h=u16le(p+10);if(v<2||v>256||h<1||h>256) return ZINN_INVALID_MODEL;
++    for(i=16;i<32;i++) if(p[i]) return ZINN_INVALID_MODEL;
++    a=3*h*(8+v);b=3*h*(8+h);c=v*(8+h);
++    if(size!=32+a+b+c||u32le(p+12)!=a+b+c) return ZINN_INVALID_MODEL;
++    for(j=0;j<3;j++) {
++        const uint8_t *mat=p+32+(j==0?0:j==1?a:a+b);size_t cols=j==0?v:h,rows=j==2?v:3*h;
++        for(i=0;i<rows;i++) { const uint8_t *row=mat+i*(8+cols);int64_t bias=i32le(row+4);
++            if(!u32le(row)||u32le(row)>1048576||bias < -16777216||bias>16777216) return ZINN_INVALID_MODEL;
++        }
++    }
++    tmp.data=p;tmp.size=size;tmp.vocab=(uint16_t)v;tmp.hidden=(uint16_t)h;tmp.input=p+32;tmp.recurrent=p+32+a;tmp.output=p+32+a+b;*m=tmp;return ZINN_OK;
++}
++size_t zinn_workspace_size(const zinn_model_t *m) { return m?(size_t)m->hidden*4:0; }
++zinn_status_t zinn_context_init(zinn_context_t *ctx,const zinn_model_t *m,int16_t *workspace,size_t size) {
++    if(!ctx||!m||!workspace||size<zinn_workspace_size(m)) return ZINN_INVALID_ARGUMENT;
++    ctx->model=m;ctx->state=workspace;ctx->next=workspace+m->hidden;zinn_context_reset(ctx);return ZINN_OK;
++}
++void zinn_context_reset(zinn_context_t *ctx) { if(ctx&&ctx->model) { memset(ctx->state,0,zinn_workspace_size(ctx->model)); } }
++zinn_status_t zinn_step(zinn_context_t *ctx,uint32_t token,int32_t *output,size_t count) {
++    size_t i,h;const zinn_model_t *m;
++    if(!ctx||!ctx->model||!output) return ZINN_INVALID_ARGUMENT;
++    m=ctx->model;h=m->hidden;if(token>=m->vocab) return ZINN_INVALID_TOKEN;if(count!=m->vocab) return ZINN_INVALID_ARGUMENT;
++    for(i=0;i<h;i++) {
++        int32_t r=sigmoid_q15(onehot(m->input,m->vocab,i,token)+dot(m->recurrent,h,i,ctx->state));
++        int32_t z=sigmoid_q15(onehot(m->input,m->vocab,h+i,token)+dot(m->recurrent,h,h+i,ctx->state));
++        int32_t n=tanh_q15(onehot(m->input,m->vocab,2*h+i,token)+shift((int64_t)r*dot(m->recurrent,h,2*h+i,ctx->state),15));
++        int32_t next=shift((int64_t)(32768-z)*n+(int64_t)z*ctx->state[i],15);
++        ctx->next[i]=(int16_t)(next < -32768?-32768:next>32767?32767:next);
++    }
++    memcpy(ctx->state,ctx->next,h*2);
++    for(i=0;i<count;i++) output[i]=dot(m->output,h,i,ctx->state);
++    return ZINN_OK;
++}
++zinn_status_t zinn_state_save(const zinn_context_t *ctx,void *dst,size_t size) {
++    size_t i;uint8_t *p=(uint8_t *)dst;if(!ctx||!ctx->model||!p||size!=(size_t)ctx->model->hidden*2) return ZINN_INVALID_ARGUMENT;
++    for(i=0;i<ctx->model->hidden;i++) { uint16_t v=(uint16_t)ctx->state[i];p[2*i]=(uint8_t)v;p[2*i+1]=(uint8_t)(v>>8); }return ZINN_OK;
++}
++zinn_status_t zinn_state_restore(zinn_context_t *ctx,const void *src,size_t size) {
++    size_t i;const uint8_t *p=(const uint8_t *)src;if(!ctx||!ctx->model||!p||size!=(size_t)ctx->model->hidden*2) return ZINN_INVALID_ARGUMENT;
++    for(i=0;i<ctx->model->hidden;i++) { uint16_t v=u16le(p+2*i);ctx->state[i]=(int16_t)(v<=INT16_MAX?(int32_t)v:(int32_t)v-65536); }return ZINN_OK;
++}
+diff --git a/portable-c/zinn_recurrent.h b/portable-c/zinn_recurrent.h
+new file mode 100644
+index 0000000..0cbc98d
+--- /dev/null
++++ b/portable-c/zinn_recurrent.h
+@@ -0,0 +1,23 @@
++/* Optional portable C backend for ZNR1. MIT, Zinn contributors. */
++#ifndef ZINN_RECURRENT_H
++#define ZINN_RECURRENT_H
++#include <stddef.h>
++#include <stdint.h>
++#ifdef __cplusplus
++extern "C" {
++#endif
++typedef enum { ZINN_OK=0, ZINN_INVALID_MODEL, ZINN_INVALID_ARGUMENT, ZINN_INVALID_TOKEN } zinn_status_t;
++typedef struct { const uint8_t *data; size_t size; uint16_t vocab, hidden; const uint8_t *input, *recurrent, *output; } zinn_model_t;
++typedef struct { const zinn_model_t *model; int16_t *state, *next; } zinn_context_t;
++zinn_status_t zinn_model_open(zinn_model_t *, const void *, size_t);
++size_t zinn_workspace_size(const zinn_model_t *);
++/* Workspace must be aligned for int16_t; contains current and next state. */
++zinn_status_t zinn_context_init(zinn_context_t *, const zinn_model_t *, int16_t *, size_t);
++void zinn_context_reset(zinn_context_t *);
++zinn_status_t zinn_step(zinn_context_t *, uint32_t, int32_t *, size_t);
++zinn_status_t zinn_state_save(const zinn_context_t *, void *, size_t);
++zinn_status_t zinn_state_restore(zinn_context_t *, const void *, size_t);
++#ifdef __cplusplus
++}
++#endif
++#endif
+diff --git a/src/infer.zig b/src/infer.zig
+index 2e95ad0..344a63b 100644
+--- a/src/infer.zig
++++ b/src/infer.zig
+@@ -1,4 +1,5 @@
+ //! Integer inference only: no training, transport, board or host tooling imports.
++pub const recurrent = @import("recurrent.zig");
+ pub const Dense = @import("model.zig").Dense;
+ pub const Sequential = @import("model.zig").Sequential;
+ pub const Conv2D = @import("cnn.zig").Conv2D;
+diff --git a/src/recurrent.zig b/src/recurrent.zig
+new file mode 100644
+index 0000000..2a63d39
+--- /dev/null
++++ b/src/recurrent.zig
+@@ -0,0 +1,156 @@
++//! Allocation-free generic one-hot GRU. Numerical contract: docs/recurrent-format.md.
++const std = @import("std");
++pub const lut = @import("recurrent_lut.zig");
++pub const Error = error{ InvalidModel, InvalidToken, InvalidWorkspace, InvalidState };
++fn u16le(b: []const u8) u16 {
++    return std.mem.readInt(u16, b[0..2], .little);
++}
++fn u32le(b: []const u8) u32 {
++    return std.mem.readInt(u32, b[0..4], .little);
++}
++fn i32le(b: []const u8) i32 {
++    return @bitCast(u32le(b));
++}
++/// Round nearest, ties away from zero; callers use bounded i64 intermediates.
++pub fn roundShift(x: i64, shift: u6) i32 {
++    const a = @abs(x);
++    const y = (a + (@as(u64, 1) << (shift - 1))) >> shift;
++    return @intCast(if (x < 0) -@as(i64, @intCast(y)) else @as(i64, @intCast(y)));
++}
++pub fn tanhQ15(x: i32) i32 {
++    const a: u32 = @intCast(@min(@as(i64, 32768), @abs(@as(i64, x))));
++    const index: usize = a / 64;
++    const v: i32 = lut.tanh_q15[index];
++    return if (x < 0) -v else v;
++}
++pub fn sigmoidQ15(x: i32) i32 {
++    return @divTrunc(32768 + tanhQ15(@divTrunc(x, 2)), 2);
++}
++const Matrix = struct {
++    data: []const u8,
++    cols: usize,
++    fn row(self: Matrix, r: usize) []const u8 {
++        const p = r * (8 + self.cols);
++        return self.data[p .. p + 8 + self.cols];
++    }
++    fn onehot(self: Matrix, r: usize, token: usize) i32 {
++        const b = self.row(r);
++        const w: i8 = @bitCast(b[8 + token]);
++        return i32le(b[4..]) + roundShift(@as(i64, w) * u32le(b), 8);
++    }
++    fn dot(self: Matrix, r: usize, h: []const i16) i32 {
++        const b = self.row(r);
++        var sum: i64 = 0;
++        for (h, b[8..]) |v, w| sum += @as(i64, v) * @as(i8, @bitCast(w));
++        return i32le(b[4..]) + roundShift(sum * u32le(b), 23);
++    }
++};
++pub const Model = struct {
++    vocab: usize,
++    hidden: usize,
++    input: Matrix,
++    recurrent: Matrix,
++    output: Matrix,
++    /// Retains immutable bytes; caller owns lifetime. No copies, pointers on disk, or heap.
++    pub fn open(bytes: []const u8) Error!Model {
++        if (bytes.len < 32 or !std.mem.eql(u8, bytes[0..4], "ZNR1")) return error.InvalidModel;
++        if (u16le(bytes[4..]) != 1 or bytes[6] != 1 or bytes[7] != 8) return error.InvalidModel;
++        const v: usize = u16le(bytes[8..]);
++        const h: usize = u16le(bytes[10..]);
++        if (v < 2 or v > 256 or h < 1 or h > 256) return error.InvalidModel;
++        for (bytes[16..32]) |b| if (b != 0) return error.InvalidModel;
++        const a = 3 * h * (8 + v);
++        const b = 3 * h * (8 + h);
++        const c = v * (8 + h);
++        if (bytes.len != 32 + a + b + c or u32le(bytes[12..]) != a + b + c) return error.InvalidModel;
++        const m: Model = .{ .vocab = v, .hidden = h, .input = .{ .data = bytes[32..][0..a], .cols = v }, .recurrent = .{ .data = bytes[32 + a ..][0..b], .cols = h }, .output = .{ .data = bytes[32 + a + b ..][0..c], .cols = h } };
++        for ([_]Matrix{ m.input, m.recurrent, m.output }) |mat| {
++            var pos: usize = 0;
++            while (pos < mat.data.len) : (pos += 8 + mat.cols) {
++                const row = mat.data[pos..];
++                if (u32le(row) == 0 or u32le(row) > 1048576 or @abs(@as(i64, i32le(row[4..]))) > 16777216) return error.InvalidModel;
++            }
++        }
++        return m;
++    }
++    pub fn workspaceSize(self: Model) usize {
++        return self.hidden * 4;
++    }
++};
++pub const Context = struct {
++    model: Model,
++    h: []i16,
++    next: []i16,
++    pub fn init(model: Model, workspace: []i16) Error!Context {
++        if (workspace.len < model.hidden * 2) return error.InvalidWorkspace;
++        var ctx: Context = .{ .model = model, .h = workspace[0..model.hidden], .next = workspace[model.hidden..][0..model.hidden] };
++        ctx.reset();
++        return ctx;
++    }
++    pub fn reset(self: *Context) void {
++        @memset(self.h, 0);
++        @memset(self.next, 0);
++    }
++    /// State bytes are little endian; application must bind them to the exact model identity.
++    pub fn save(self: Context, dst: []u8) Error!void {
++        if (dst.len != self.h.len * 2) return error.InvalidState;
++        for (self.h, 0..) |x, i| std.mem.writeInt(i16, dst[i * 2 ..][0..2], x, .little);
++    }
++    pub fn restore(self: *Context, src: []const u8) Error!void {
++        if (src.len != self.h.len * 2) return error.InvalidState;
++        for (self.h, 0..) |*x, i| x.* = std.mem.readInt(i16, src[i * 2 ..][0..2], .little);
++    }
++    pub fn step(self: *Context, token: usize, logits: []i32) Error!void {
++        const m = self.model;
++        const h = m.hidden;
++        if (token >= m.vocab) return error.InvalidToken;
++        if (logits.len != m.vocab) return error.InvalidWorkspace;
++        for (0..h) |i| {
++            const r = sigmoidQ15(m.input.onehot(i, token) + m.recurrent.dot(i, self.h));
++            const z = sigmoidQ15(m.input.onehot(h + i, token) + m.recurrent.dot(h + i, self.h));
++            const n = tanhQ15(m.input.onehot(2 * h + i, token) + roundShift(@as(i64, r) * m.recurrent.dot(2 * h + i, self.h), 15));
++            self.next[i] = @intCast(std.math.clamp(roundShift(@as(i64, 32768 - z) * n + @as(i64, z) * self.h[i], 15), -32768, 32767));
++        }
++        @memcpy(self.h, self.next);
++        for (logits, 0..) |*v, i| v.* = m.output.dot(i, self.h);
++    }
++};
++test "activation and rounding boundary contract" {
++    try std.testing.expectEqual(@as(i32, -2), roundShift(-3, 1));
++    try std.testing.expectEqual(@as(i32, 2), roundShift(3, 1));
++    try std.testing.expectEqual(@as(i32, 16384), sigmoidQ15(0));
++    try std.testing.expectEqual(@as(i32, 0), tanhQ15(0));
++    try std.testing.expectEqual(-tanhQ15(4000), tanhQ15(-4000));
++}
++test "reject invalid and truncated models" {
++    try std.testing.expectError(error.InvalidModel, Model.open(""));
++    const b: [32]u8 = @splat(0);
++    try std.testing.expectError(error.InvalidModel, Model.open(&b));
++}
++
++test "64-step independent Python oracle, transactional errors and state restore" {
++    const bytes = @embedFile("recurrent_fixture.zinn");
++    const expected = @embedFile("recurrent_vectors.bin");
++    const m = try Model.open(bytes);
++    var ws: [8]i16 = undefined;
++    var ctx = try Context.init(m, &ws);
++    var output: [49]i32 = undefined;
++    var state: [8]u8 = undefined;
++    for (0..64) |i| {
++        try ctx.step((i * 17 + 3) % m.vocab, &output);
++        const row = expected[i * (49 * 4 + 8) ..][0 .. 49 * 4 + 8];
++        for (output, 0..) |v, j| try std.testing.expectEqual(std.mem.readInt(i32, row[j * 4 ..][0..4], .little), v);
++        try ctx.save(&state);
++        try std.testing.expectEqualSlices(u8, row[49 * 4 ..], &state);
++        var restored = try Context.init(m, &ws);
++        try restored.restore(&state);
++        ctx = restored;
++    }
++    try ctx.save(&state);
++    try std.testing.expectError(error.InvalidToken, ctx.step(49, &output));
++    var after: [8]u8 = undefined;
++    try ctx.save(&after);
++    try std.testing.expectEqualSlices(u8, &state, &after);
++    ctx.reset();
++    for (ctx.h) |v| try std.testing.expectEqual(@as(i16, 0), v);
++}
+diff --git a/src/recurrent_fixture.zinn b/src/recurrent_fixture.zinn
+new file mode 100644
+index 0000000000000000000000000000000000000000..ded9e25aa1396bb7595aea9df0ce06518874db69
+GIT binary patch
+literal 1448
+zcmd6mMRZj`5Jcxg0znhp$>1&@cZT2=Ab7BcySqbz1V6YQ2=4A4+}%C6yX&WGQ5#sy
+zHnX~msXn)B-U|*4a=Vnv$F00nn78`>_$d|c@px3clvxUt32fA^cgUo9E4Ljwf9J(l
+z?}Yw2i&m)ZbRIBz+QN0ak6(H4_E+p=8QrC-HfY^LNiaf!3DV{$Qa-3zr~ad+hOgaq
+z?DG9LKVv1$khf%&`mMST88>U`rv0aHJo)H~pDJs?fEtb4_X$NXQiAF8l&D;<Ww*g&
+zXD->e@6`3jA8ZN;;^a5ggWL8RK5_1ftq0HDe*VSFrhuT9V7XdNJN6qnWx<-AM=wRb
+z{^66vrhuT4VBHp72aTDrc*EY4*B-t96E{U>n*xH41l#l+Het^4EeFotdiFWGUz+TN
+zZ3+nDIr@&6Jb(3$BNy+z`W`cJy4=Mp*%T1ObA(M_w0_Tts}JA(j*~o7zS7ki+7uAP
+zbIe}0IpWOCr=Ozvrp{KVY|SPeYzheCtlEC~!rhnOVkFYJidC%ByvsnF0)kqC|9ntG
+z$J-PTL^=3Sz}OdW55@|3PB0E$2&{!sI@k!KN3bJ|YQUI@ZNZp{1;CgICom2+1#4l*
+zgOQC&K1ST|!@<oF#&1kd{Fz|vNN4QG4&}OHhgz5&8ew+m2(v@%&JHn?9bzUsl<SHe
+zYGHP0gxR4ZOlQobGiK5mGwCeX6`i#(osBS^9br0SCY>>p&X`GOxvuD}h3RaB>Ffy8
+b88hjOnRLcXI?HuMXDvu)BTQ#U7|wqI)bAiq
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/recurrent_lut.zig b/src/recurrent_lut.zig
+new file mode 100644
+index 0000000..f1c7cad
+--- /dev/null
++++ b/src/recurrent_lut.zig
+@@ -0,0 +1,5 @@
++// Generated by tools/recurrent_lut.py; Q15 tanh on [0,8], step 1/64.
++pub const tanh_q15 = [_]i16{ 0, 512, 1024, 1535, 2045, 2555, 3063, 3570, 4075, 4578, 5079, 5577, 6073, 6566, 7056, 7542, 8025, 8505, 8980, 9452, 9919, 10382, 10840, 11294, 11742, 12186, 12625, 13058, 13486, 13908, 14325, 14737, 15142, 15542, 15936, 16324, 16706, 17081, 17451, 17815, 18173, 18524, 18869, 19208, 19541, 19868, 20189, 20503, 20812, 21114, 21411, 21701, 21986, 22264, 22537, 22804, 23065, 23320, 23570, 23815, 24053, 24287, 24515, 24738, 24955, 25168, 25375, 25578, 25775, 25968, 26156, 26339, 26518, 26693, 26863, 27029, 27190, 27348, 27501, 27650, 27796, 27937, 28075, 28210, 28340, 28468, 28592, 28712, 28829, 28943, 29054, 29162, 29267, 29369, 29469, 29565, 29659, 29750, 29839, 29925, 30009, 30090, 30169, 30246, 30321, 30393, 30464, 30532, 30599, 30663, 30726, 30787, 30846, 30903, 30959, 31013, 31066, 31117, 31166, 31215, 31261, 31306, 31350, 31393, 31435, 31475, 31514, 31552, 31588, 31624, 31658, 31692, 31725, 31756, 31787, 31817, 31845, 31873, 31900, 31927, 31952, 31977, 32001, 32024, 32047, 32069, 32090, 32111, 32131, 32150, 32169, 32187, 32205, 32222, 32239, 32255, 32270, 32286, 32300, 32315, 32328, 32342, 32355, 32367, 32380, 32391, 32403, 32414, 32425, 32435, 32446, 32455, 32465, 32474, 32483, 32492, 32500, 32508, 32516, 32524, 32531, 32539, 32546, 32553, 32559, 32565, 32572, 32578, 32583, 32589, 32595, 32600, 32605, 32610, 32615, 32619, 32624, 32628, 32633, 32637, 32641, 32645, 32648, 32652, 32656, 32659, 32662, 32666, 32669, 32672, 32675, 32677, 32680, 32683, 32685, 32688, 32690, 32693, 32695, 32697, 32699, 32701, 32703, 32705, 32707, 32709, 32711, 32713, 32714, 32716, 32717, 32719, 32720, 32722, 32723, 32725, 32726, 32727, 32728, 32730, 32731, 32732, 32733, 32734, 32735, 32736, 32737, 32738, 32739, 32740, 32740, 32741, 32742, 32743, 32744, 32744, 32745, 32746, 32746, 32747, 32748, 32748, 32749, 32749, 32750, 32750, 32751, 32751, 32752, 32752, 32753, 32753, 32754, 32754, 32754, 32755, 32755, 32756, 32756, 32756, 32757, 32757, 32757, 32758, 32758, 32758, 32758, 32759, 32759, 32759, 32759, 32760, 32760, 32760, 32760, 32761, 32761, 32761, 32761, 32761, 32761, 32762, 32762, 32762, 32762, 32762, 32762, 32763, 32763, 32763, 32763, 32763, 32763, 32763, 32763, 32764, 32764, 32764, 32764, 32764, 32764, 32764, 32764, 32764, 32764, 32764, 32765, 32765, 32765, 32765, 32765, 32765, 32765, 32765, 32765, 32765, 32765, 32765, 32765, 32765, 32765, 32765, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32766, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767, 32767 };
++
++// exp(-x) on [0,8], step 1/64; sampling LUT, separate from GRU kernel.
++pub const exp_neg_q15 = [_]u16{ 32767, 32259, 31759, 31266, 30782, 30305, 29835, 29372, 28917, 28468, 28027, 27593, 27165, 26744, 26329, 25921, 25519, 25123, 24734, 24350, 23973, 23601, 23235, 22875, 22520, 22171, 21828, 21489, 21156, 20828, 20505, 20187, 19874, 19566, 19263, 18964, 18670, 18381, 18096, 17815, 17539, 17267, 16999, 16736, 16476, 16221, 15969, 15722, 15478, 15238, 15002, 14769, 14540, 14315, 14093, 13874, 13659, 13448, 13239, 13034, 12832, 12633, 12437, 12244, 12054, 11867, 11683, 11502, 11324, 11148, 10976, 10805, 10638, 10473, 10311, 10151, 9993, 9838, 9686, 9536, 9388, 9242, 9099, 8958, 8819, 8682, 8548, 8415, 8285, 8156, 8030, 7905, 7783, 7662, 7543, 7426, 7311, 7198, 7086, 6976, 6868, 6762, 6657, 6554, 6452, 6352, 6254, 6157, 6061, 5967, 5875, 5784, 5694, 5606, 5519, 5433, 5349, 5266, 5184, 5104, 5025, 4947, 4870, 4795, 4721, 4647, 4575, 4504, 4435, 4366, 4298, 4231, 4166, 4101, 4038, 3975, 3913, 3853, 3793, 3734, 3676, 3619, 3563, 3508, 3454, 3400, 3347, 3295, 3244, 3194, 3145, 3096, 3048, 3001, 2954, 2908, 2863, 2819, 2775, 2732, 2690, 2648, 2607, 2567, 2527, 2488, 2449, 2411, 2374, 2337, 2301, 2265, 2230, 2195, 2161, 2128, 2095, 2062, 2030, 1999, 1968, 1937, 1907, 1878, 1849, 1820, 1792, 1764, 1737, 1710, 1683, 1657, 1631, 1606, 1581, 1557, 1533, 1509, 1485, 1462, 1440, 1417, 1395, 1374, 1352, 1331, 1311, 1291, 1271, 1251, 1231, 1212, 1194, 1175, 1157, 1139, 1121, 1104, 1087, 1070, 1053, 1037, 1021, 1005, 989, 974, 959, 944, 930, 915, 901, 887, 873, 860, 846, 833, 820, 808, 795, 783, 771, 759, 747, 735, 724, 713, 702, 691, 680, 670, 659, 649, 639, 629, 619, 610, 600, 591, 582, 573, 564, 555, 546, 538, 530, 521, 513, 505, 498, 490, 482, 475, 467, 460, 453, 446, 439, 432, 426, 419, 412, 406, 400, 394, 387, 381, 376, 370, 364, 358, 353, 347, 342, 337, 331, 326, 321, 316, 311, 307, 302, 297, 292, 288, 283, 279, 275, 271, 266, 262, 258, 254, 250, 246, 242, 239, 235, 231, 228, 224, 221, 217, 214, 211, 207, 204, 201, 198, 195, 192, 189, 186, 183, 180, 177, 175, 172, 169, 167, 164, 162, 159, 157, 154, 152, 149, 147, 145, 143, 140, 138, 136, 134, 132, 130, 128, 126, 124, 122, 120, 118, 116, 115, 113, 111, 109, 108, 106, 104, 103, 101, 100, 98, 96, 95, 93, 92, 91, 89, 88, 86, 85, 84, 83, 81, 80, 79, 78, 76, 75, 74, 73, 72, 71, 69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 59, 58, 57, 56, 55, 54, 53, 52, 52, 51, 50, 49, 48, 48, 47, 46, 46, 45, 44, 43, 43, 42, 41, 41, 40, 40, 39, 38, 38, 37, 37, 36, 35, 35, 34, 34, 33, 33, 32, 32, 31, 31, 30, 30, 29, 29, 29, 28, 28, 27, 27, 26, 26, 26, 25, 25, 24, 24, 24, 23, 23, 23, 22, 22, 22, 21, 21, 21, 20, 20, 20, 19, 19, 19, 18, 18, 18, 18, 17, 17, 17, 17, 16, 16, 16, 16, 15, 15, 15, 15, 14, 14, 14, 14, 13, 13, 13, 13, 13, 12, 12, 12, 12, 12, 12, 11, 11, 11 };
+diff --git a/src/recurrent_vectors.bin b/src/recurrent_vectors.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..a971536fb70219ec1cb8f4c18bfa7155ecd71f5c
+GIT binary patch
+literal 13056
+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
+G_kRE=hc?Xs
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/root.zig b/src/root.zig
+index 56b15cb..cda4e53 100644
+--- a/src/root.zig
++++ b/src/root.zig
+@@ -1,3 +1,4 @@
++pub const recurrent = @import("recurrent.zig");
+ pub const rl = @import("rl/root.zig");
+ pub const Service = @import("service.zig").Service;
+ pub const benchmark = @import("benchmark.zig");
+@@ -20,6 +21,7 @@ pub const Sequential = @import("model.zig").Sequential;
+ pub const argmax = @import("infer.zig").argmax;
+ pub const Workspace = @import("infer.zig").Workspace;
+ test {
++    _ = recurrent;
+     _ = rl;
+     _ = @import("host/progress.zig");
+     _ = @import("host/download.zig");
+diff --git a/tools/recurrent_lut.py b/tools/recurrent_lut.py
+new file mode 100644
+index 0000000..385520c
+--- /dev/null
++++ b/tools/recurrent_lut.py
+@@ -0,0 +1,15 @@
++"""Validate frozen Zig/C LUTs against the host generation formula. Host only."""
++import math,re
++from pathlib import Path
++root=Path(__file__).resolve().parents[1]
++zig=(root/"src/recurrent_lut.zig").read_text()
++c=(root/"portable-c/zinn_recurrent.c").read_text()
++def values(text,name):
++    body=re.search(name+r"[^=]*=\s*(?:\[_\]\w+)?\s*\{(.*?)\}",text,re.S).group(1)
++    return [int(x) for x in re.findall(r"-?\d+",body)]
++tanh=[round(math.tanh(i/64)*32767) for i in range(513)]
++exp=[round(math.exp(-i/64)*32767) for i in range(513)]
++assert values(zig,"tanh_q15")==tanh
++assert values(zig,"exp_neg_q15")==exp
++assert values(c,"tanh_lut")==tanh
++print("Zig/C frozen LUT generation check PASS")
+diff --git a/tools/recurrent_reference.py b/tools/recurrent_reference.py
+new file mode 100644
+index 0000000..01c6398
+--- /dev/null
++++ b/tools/recurrent_reference.py
+@@ -0,0 +1,67 @@
++"""Independent slow scalar Python numerical oracle for ZNR1 tests (host only)."""
++import math, struct
++from pathlib import Path
++LUT=[round(math.tanh(i/64)*32767) for i in range(513)]
++def shift(x,n):
++    y=(abs(int(x))+(1<<(n-1)))>>n
++    return -y if x<0 else y
++def tanh(x):
++    v=LUT[min(32768,abs(int(x)))//64]
++    return -v if x<0 else v
++def trunc2(x): return x//2 if x>=0 else -((-x)//2)
++def sigmoid(x): return (32768+tanh(trunc2(x)))//2
++class Context:
++    def __init__(self,path):
++        b=Path(path).read_bytes(); magic,version,arch,bits,self.v,self.h,size=struct.unpack_from("<4sHBBHHI",b)
++        assert (magic,version,arch,bits)==(b"ZNR1",1,1,8)
++        assert len(b)==32+size and not any(b[16:32])
++        offset=32;self.matrices=[]
++        for rows,cols in [(3*self.h,self.v),(3*self.h,self.h),(self.v,self.h)]:
++            mat=[]
++            for _ in range(rows):
++                scale,bias=struct.unpack_from("<Ii",b,offset); offset+=8
++                w=struct.unpack_from(f"<{cols}b",b,offset);offset+=cols;mat.append((w,scale,bias))
++            self.matrices.append(mat)
++        assert offset==len(b);self.reset()
++    def reset(self): self.state=[0]*self.h
++    def step(self,token):
++        assert 0<=token<self.v
++        a,b,c=self.matrices;h=self.h
++        def one(i):
++            w,s,bias=a[i];return bias+shift(w[token]*s,8)
++        def dot(mat,i):
++            w,s,bias=mat[i];return bias+shift(sum(x*y for x,y in zip(w,self.state))*s,23)
++        new=[]
++        for i in range(h):
++            r=sigmoid(one(i)+dot(b,i));z=sigmoid(one(h+i)+dot(b,h+i))
++            n=tanh(one(2*h+i)+shift(r*dot(b,2*h+i),15))
++            new.append(max(-32768,min(32767,shift((32768-z)*n+z*self.state[i],15))))
++        self.state=new
++        return [dot(c,i) for i in range(self.v)]
++if __name__=="__main__":
++    import argparse
++    p=argparse.ArgumentParser();p.add_argument("model");p.add_argument("output");p.add_argument("--steps",type=int,default=64);a=p.parse_args()
++    ctx=Context(a.model);out=bytearray()
++    for i in range(a.steps):
++        logits=ctx.step((i*17+3)%ctx.v)
++        out+=struct.pack(f"<{ctx.v}i{ctx.h}h",*logits,*ctx.state)
++    Path(a.output).write_bytes(out)
++
++class NumpyContext(Context):
++    """Vectorized host oracle, same equations as scalar reference."""
++    def __init__(self,path):
++        import numpy as np
++        self.np=np
++        super().__init__(path)
++        self.arrays=[(np.array([r[0] for r in m],dtype=np.int64), np.array([r[1] for r in m],dtype=np.int64),np.array([r[2] for r in m],dtype=np.int64)) for m in self.matrices]
++        self.lut=np.array(LUT,dtype=np.int64)
++    def step(self,token):
++        np=self.np
++        def rs(x,n): return np.sign(x)*((np.abs(x)+(1<<(n-1)))>>n)
++        def th(x): return np.sign(x)*self.lut[np.minimum(32768,np.abs(x))//64]
++        def sig(x): return (32768+th(np.sign(x)*(np.abs(x)//2)))//2
++        wa,sa,ba=self.arrays[0];wh,sh,bh=self.arrays[1];wo,so,bo=self.arrays[2]
++        a=ba+rs(wa[:,token]*sa,8);b=bh+rs((wh@np.asarray(self.state,dtype=np.int64))*sh,23)
++        h=self.h;r=sig(a[:h]+b[:h]);z=sig(a[h:2*h]+b[h:2*h]);n=th(a[2*h:]+rs(r*b[2*h:],15))
++        self.state=np.clip(rs((32768-z)*n+z*np.asarray(self.state),15),-32768,32767)
++        return (bo+rs((wo@self.state)*so,23)).tolist()
