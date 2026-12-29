@@ -1,0 +1,22 @@
+{
+  "name": "p2-gru256-n7901-s123",
+  "hidden": 256,
+  "architecture": "gru",
+  "embedding": 0,
+  "dropout": 0,
+  "seed": 123,
+  "size": 7901,
+  "multi_turn": true,
+  "user_loss_weight": 0.15,
+  "sequence_length": 256,
+  "lr": 0.004,
+  "scheduler": "none",
+  "clip": 1,
+  "epochs": 24,
+  "patience": 6,
+  "batch_size": 64,
+  "validation_limit": 256,
+  "test_limit": 256,
+  "threads": 1,
+  "device": "cpu"
+}

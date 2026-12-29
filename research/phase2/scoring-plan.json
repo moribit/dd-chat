@@ -1,0 +1,25 @@
+{
+  "evaluator": "Codex assistant textual review; model-based, not human, not blinded",
+  "rubric": "precommitted research/phase2/evaluation-set.json relevance0..2 and fluency0..2",
+  "review_all_outputs_from_runs": [
+    "baseline-gru64",
+    "p2-gru64-n7901-s42",
+    "p2-gru64-n7901-s123",
+    "p2-gru128-n7901-s42",
+    "p2-gru128-n7901-s123",
+    "p2-gru256-n7901-s42",
+    "p2-gru256-n7901-s123"
+  ],
+  "cases_per_run": 16,
+  "decodings": [
+    "greedy",
+    "temperature seed1",
+    "temperature seed42",
+    "temperature seed123"
+  ],
+  "expected_outputs": 448,
+  "other_runs": "all generations archived; semantic ratings remain null unless separately reviewed",
+  "human_evaluation": false,
+  "external_grading_service": false,
+  "selection_of_runs": "all predeclared capacity models and baseline GRU64, independent of observed output quality"
+}

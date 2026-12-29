@@ -1,0 +1,22 @@
+{
+  "name": "p2-single",
+  "hidden": 64,
+  "architecture": "gru",
+  "embedding": 0,
+  "dropout": 0,
+  "seed": 42,
+  "size": 1000,
+  "multi_turn": false,
+  "user_loss_weight": 0,
+  "sequence_length": 256,
+  "lr": 0.004,
+  "scheduler": "none",
+  "clip": 1,
+  "epochs": 30,
+  "patience": 8,
+  "batch_size": 64,
+  "validation_limit": 256,
+  "test_limit": 256,
+  "threads": 1,
+  "device": "cpu"
+}

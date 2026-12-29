@@ -1,0 +1,759 @@
+{
+  "source_revision": "5214b2a66405abf87fd229e5c1007985501ffe3e",
+  "source_sha256": {
+    "train": "c5179ab5a9a86a77b9d29114087c6b82cc4cb366abea25a43a0c24be761133f7",
+    "validation": "1dbcb00a0b4fe709788ce6604b561ba76557c88fe41f049d7899287838f0ec6a",
+    "test": "cfffc0bab93a3697c2562a9ee35c4533f0de2a93e86a4e4d3ea45cbde4bea00f"
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "reserved_categories": {
+    "greeting": "\\b(HELLO|HI|HEY|GREETINGS)\\b|GOOD (MORNING|AFTERNOON|EVENING)|HOW ARE YOU|NICE TO (SEE|MEET)",
+    "identity": "\\b(NAME|NAMED|ROBOT|CHATBOT)\\b|WHO ARE YOU",
+    "weather": "\\b(WEATHER|RAIN|RAINY|RAINING|STORM|STORMS|SUNNY|FORECAST)\\b",
+    "gratitude": "\\b(THANK|THANKS|GRATEFUL)\\b",
+    "astronomy": "\\b(MOON|PLANET|PLANETS|ASTRONOMY|ASTRONAUT|SPACECRAFT)\\b",
+    "private-observation": "\\b(TEMPERATURE|THERMOMETER)\\b",
+    "color-memory": "\\b(RED|BLUE|GREEN|YELLOW|COLOR|COLOUR|BAG)\\b",
+    "pet-memory": "\\b(DOG|DOGS|PIP|PET|PETS)\\b",
+    "nature": "\\b(TREE|TREES|FOREST|WOODS|LEAF|LEAVES)\\b",
+    "loneliness": "\\b(LONELY|LONELINESS|ISOLATED)\\b|SOME COMPANY",
+    "apple-food": "\\b(APPLE|APPLES)\\b",
+    "farewell": "GOOD NIGHT|\\b(GOODBYE|BYE)\\b|SEE YOU (LATER|SOON|TOMORROW)",
+    "leisure": "\\b(FUN|HOBBY|HOBBIES|PLAY|PLAYING|LEISURE)\\b"
+  },
+  "splits": {
+    "train": {
+      "original_dialogues": 11118,
+      "raw_eligible_parent_windows": 9900,
+      "records": 7901,
+      "source_dialogues": 4764,
+      "multi_turn_records": 5994,
+      "word_types": 9390,
+      "word_tokens": 249767,
+      "utterance_chars": {
+        "0": 2,
+        "0.25": 26,
+        "0.5": 40,
+        "0.75": 60,
+        "0.95": 98,
+        "1": 128
+      },
+      "top_words": [
+        [
+          "YOU",
+          10113
+        ],
+        [
+          "I",
+          9769
+        ],
+        [
+          "THE",
+          8023
+        ],
+        [
+          "TO",
+          7184
+        ],
+        [
+          "A",
+          5881
+        ],
+        [
+          "IT",
+          4193
+        ],
+        [
+          "IS",
+          3615
+        ],
+        [
+          "HAVE",
+          3049
+        ],
+        [
+          "DO",
+          2883
+        ],
+        [
+          "AND",
+          2825
+        ],
+        [
+          "OF",
+          2728
+        ],
+        [
+          "IN",
+          2717
+        ],
+        [
+          "THAT",
+          2641
+        ],
+        [
+          "WHAT",
+          2543
+        ],
+        [
+          "FOR",
+          2457
+        ],
+        [
+          "ARE",
+          2219
+        ],
+        [
+          "ME",
+          2008
+        ],
+        [
+          "CAN",
+          1906
+        ],
+        [
+          "YOUR",
+          1889
+        ],
+        [
+          "MY",
+          1860
+        ],
+        [
+          "WE",
+          1754
+        ],
+        [
+          "THIS",
+          1725
+        ],
+        [
+          "BE",
+          1706
+        ],
+        [
+          "LIKE",
+          1640
+        ],
+        [
+          "I'M",
+          1598
+        ],
+        [
+          "ON",
+          1590
+        ],
+        [
+          "BUT",
+          1590
+        ],
+        [
+          "YES",
+          1564
+        ],
+        [
+          "HOW",
+          1512
+        ],
+        [
+          "IT'S",
+          1461
+        ],
+        [
+          "DON'T",
+          1402
+        ],
+        [
+          "WITH",
+          1348
+        ],
+        [
+          "SO",
+          1286
+        ],
+        [
+          "ABOUT",
+          1266
+        ],
+        [
+          "NOT",
+          1219
+        ],
+        [
+          "WILL",
+          1195
+        ],
+        [
+          "THINK",
+          1145
+        ],
+        [
+          "NO",
+          1122
+        ],
+        [
+          "KNOW",
+          1071
+        ],
+        [
+          "THERE",
+          1051
+        ],
+        [
+          "AT",
+          1032
+        ],
+        [
+          "GET",
+          1032
+        ],
+        [
+          "GO",
+          1011
+        ],
+        [
+          "WELL",
+          982
+        ],
+        [
+          "THAT'S",
+          973
+        ],
+        [
+          "WOULD",
+          948
+        ],
+        [
+          "ALL",
+          937
+        ],
+        [
+          "WAS",
+          922
+        ],
+        [
+          "REALLY",
+          901
+        ],
+        [
+          "JUST",
+          891
+        ]
+      ],
+      "sha256": "8bcceb3db50d9fbc1ffefad736213d4041d9901a6c9d697cd0f838fc80772e39",
+      "token_count": 1336958
+    },
+    "validation": {
+      "original_dialogues": 1000,
+      "raw_eligible_parent_windows": 749,
+      "records": 572,
+      "source_dialogues": 351,
+      "multi_turn_records": 441,
+      "word_types": 2485,
+      "word_tokens": 17919,
+      "utterance_chars": {
+        "0": 3,
+        "0.25": 26,
+        "0.5": 40,
+        "0.75": 59,
+        "0.95": 95,
+        "1": 128
+      },
+      "top_words": [
+        [
+          "YOU",
+          742
+        ],
+        [
+          "I",
+          665
+        ],
+        [
+          "THE",
+          587
+        ],
+        [
+          "TO",
+          496
+        ],
+        [
+          "A",
+          418
+        ],
+        [
+          "IT",
+          281
+        ],
+        [
+          "IS",
+          251
+        ],
+        [
+          "HAVE",
+          247
+        ],
+        [
+          "DO",
+          239
+        ],
+        [
+          "AND",
+          221
+        ],
+        [
+          "FOR",
+          199
+        ],
+        [
+          "WHAT",
+          197
+        ],
+        [
+          "OF",
+          197
+        ],
+        [
+          "IN",
+          192
+        ],
+        [
+          "ARE",
+          192
+        ],
+        [
+          "THAT",
+          181
+        ],
+        [
+          "WE",
+          170
+        ],
+        [
+          "ME",
+          153
+        ],
+        [
+          "YOUR",
+          144
+        ],
+        [
+          "CAN",
+          142
+        ],
+        [
+          "THIS",
+          141
+        ],
+        [
+          "HOW",
+          138
+        ],
+        [
+          "ON",
+          135
+        ],
+        [
+          "YES",
+          133
+        ],
+        [
+          "LIKE",
+          132
+        ],
+        [
+          "MY",
+          125
+        ],
+        [
+          "BE",
+          122
+        ],
+        [
+          "I'M",
+          109
+        ],
+        [
+          "WILL",
+          108
+        ],
+        [
+          "BUT",
+          101
+        ],
+        [
+          "IT'S",
+          97
+        ],
+        [
+          "THERE",
+          96
+        ],
+        [
+          "WITH",
+          90
+        ],
+        [
+          "ABOUT",
+          87
+        ],
+        [
+          "DON'T",
+          81
+        ],
+        [
+          "WOULD",
+          77
+        ],
+        [
+          "AT",
+          75
+        ],
+        [
+          "HERE",
+          73
+        ],
+        [
+          "GO",
+          73
+        ],
+        [
+          "WELL",
+          73
+        ],
+        [
+          "TAKE",
+          70
+        ],
+        [
+          "NOT",
+          68
+        ],
+        [
+          "RIGHT",
+          67
+        ],
+        [
+          "PLEASE",
+          64
+        ],
+        [
+          "ONE",
+          64
+        ],
+        [
+          "NEED",
+          63
+        ],
+        [
+          "NO",
+          63
+        ],
+        [
+          "OH",
+          62
+        ],
+        [
+          "ALL",
+          61
+        ],
+        [
+          "SEE",
+          60
+        ]
+      ],
+      "sha256": "7bdd940d42ddb8776d4c60a06e51243e257e8432ff25671449b53d074352b623",
+      "token_count": 96619
+    },
+    "test": {
+      "original_dialogues": 1000,
+      "raw_eligible_parent_windows": 792,
+      "records": 572,
+      "source_dialogues": 361,
+      "multi_turn_records": 419,
+      "word_types": 2573,
+      "word_tokens": 17628,
+      "utterance_chars": {
+        "0": 3,
+        "0.25": 27,
+        "0.5": 40,
+        "0.75": 60,
+        "0.95": 96,
+        "1": 127
+      },
+      "top_words": [
+        [
+          "YOU",
+          706
+        ],
+        [
+          "I",
+          672
+        ],
+        [
+          "THE",
+          572
+        ],
+        [
+          "TO",
+          479
+        ],
+        [
+          "A",
+          423
+        ],
+        [
+          "IT",
+          282
+        ],
+        [
+          "IS",
+          258
+        ],
+        [
+          "HAVE",
+          232
+        ],
+        [
+          "IN",
+          225
+        ],
+        [
+          "DO",
+          214
+        ],
+        [
+          "OF",
+          194
+        ],
+        [
+          "WHAT",
+          189
+        ],
+        [
+          "THAT",
+          188
+        ],
+        [
+          "AND",
+          185
+        ],
+        [
+          "FOR",
+          184
+        ],
+        [
+          "ARE",
+          161
+        ],
+        [
+          "CAN",
+          156
+        ],
+        [
+          "WE",
+          151
+        ],
+        [
+          "ME",
+          139
+        ],
+        [
+          "YES",
+          127
+        ],
+        [
+          "ON",
+          125
+        ],
+        [
+          "MY",
+          116
+        ],
+        [
+          "I'M",
+          116
+        ],
+        [
+          "LIKE",
+          112
+        ],
+        [
+          "BE",
+          111
+        ],
+        [
+          "THIS",
+          110
+        ],
+        [
+          "BUT",
+          103
+        ],
+        [
+          "WITH",
+          101
+        ],
+        [
+          "HOW",
+          98
+        ],
+        [
+          "YOUR",
+          93
+        ],
+        [
+          "ABOUT",
+          91
+        ],
+        [
+          "IT'S",
+          90
+        ],
+        [
+          "WILL",
+          89
+        ],
+        [
+          "THINK",
+          88
+        ],
+        [
+          "DON'T",
+          81
+        ],
+        [
+          "SO",
+          78
+        ],
+        [
+          "NOT",
+          77
+        ],
+        [
+          "WAS",
+          77
+        ],
+        [
+          "KNOW",
+          77
+        ],
+        [
+          "AT",
+          75
+        ],
+        [
+          "JUST",
+          73
+        ],
+        [
+          "THEY",
+          73
+        ],
+        [
+          "THERE",
+          73
+        ],
+        [
+          "WOULD",
+          72
+        ],
+        [
+          "WELL",
+          71
+        ],
+        [
+          "GOOD",
+          70
+        ],
+        [
+          "GO",
+          66
+        ],
+        [
+          "GET",
+          65
+        ],
+        [
+          "THAT'S",
+          65
+        ],
+        [
+          "ONE",
+          64
+        ]
+      ],
+      "sha256": "e0b7b2db7f6e8bde7057ef6a4ce485eed09c7252234825e3248998061d9364b7",
+      "token_count": 94832
+    }
+  },
+  "exclusions": {
+    "train:reserved:leisure": 553,
+    "train:reserved:greeting": 2014,
+    "train:reserved:farewell": 328,
+    "train:reserved:gratitude": 2610,
+    "train:reserved:weather": 223,
+    "train:reserved:identity": 582,
+    "train:reserved:pet-memory": 104,
+    "train:length": 1777,
+    "train:reserved:nature": 133,
+    "train:reserved:loneliness": 22,
+    "train:reserved:color-memory": 560,
+    "train:duplicate-parent": 660,
+    "train:reserved:private-observation": 41,
+    "train:reserved:apple-food": 49,
+    "train:duplicate-window": 222,
+    "train:reserved:astronomy": 17,
+    "validation:reserved:greeting": 207,
+    "validation:reserved:gratitude": 310,
+    "validation:reserved:farewell": 48,
+    "validation:length": 121,
+    "validation:reserved:color-memory": 61,
+    "validation:reserved:pet-memory": 10,
+    "validation:duplicate-window": 41,
+    "validation:cross-split-near": 15,
+    "validation:reserved:leisure": 23,
+    "validation:reserved:identity": 69,
+    "validation:duplicate-parent": 86,
+    "validation:reserved:loneliness": 3,
+    "validation:reserved:weather": 13,
+    "validation:reserved:private-observation": 7,
+    "validation:reserved:apple-food": 3,
+    "validation:reserved:nature": 8,
+    "validation:reserved:astronomy": 1,
+    "test:reserved:greeting": 194,
+    "test:reserved:gratitude": 223,
+    "test:reserved:color-memory": 51,
+    "test:length": 137,
+    "test:duplicate-window": 59,
+    "test:reserved:private-observation": 5,
+    "test:reserved:leisure": 37,
+    "test:reserved:identity": 44,
+    "test:duplicate-parent": 122,
+    "test:reserved:farewell": 26,
+    "test:reserved:apple-food": 3,
+    "test:reserved:nature": 12,
+    "test:reserved:pet-memory": 14,
+    "test:cross-split-near": 24,
+    "test:reserved:weather": 11,
+    "test:reserved:astronomy": 2
+  },
+  "normalization": "ASCII NFKD, uppercase, punctuation/contraction cleanup; max128 chars/utterance",
+  "synthetic_records": 0,
+  "near_duplicate_metric": "cross-split word-trigram Jaccard>=0.8",
+  "within_split_near_duplicate_rate": {
+    "train": 0.03455258827996456,
+    "validation": 0.006993006993006993,
+    "test": 0.0034965034965034965
+  },
+  "requested_training_sizes": {
+    "1000": 1000,
+    "5000": 5000,
+    "10000": 7901
+  },
+  "within_split_near_pairs": {
+    "train": 137,
+    "validation": 2,
+    "test": 1
+  }
+}

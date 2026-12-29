@@ -1,0 +1,14 @@
+SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+DailyDialog source and normalized adaptations are licensed under Creative Commons
+Attribution-NonCommercial-ShareAlike4.0 International, as declared by the source
+mirror. Original authors: Yanran Li, Hui Su, Xiaoyu Shen, Wenjie Li, Ziqiang Cao,
+Shuzi Niu (2017), DailyDialog, IJCNLP2017, pp.986–995.
+
+Modifications by dd-chat contributors (2026): punctuation/character normalization,
+conservative held-out-category filtering, non-overlapping conversation windows,
+exact and cross-split near-duplicate filtering, and deterministic subsets.
+
+License terms: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+No endorsement by the original authors is implied. See README.md for source URLs
+and pinned revision. This notice does not change the original CC0 pilot license.

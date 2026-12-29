@@ -12,3 +12,6 @@
 /examples/esp-idf/build/
 /examples/esp-idf/sdkconfig
 /examples/esp-idf/sdkconfig.old
+
+/datasets/phase2/*.jsonl
+/research/phase2/*.pt

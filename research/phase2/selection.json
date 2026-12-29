@@ -1,0 +1,18 @@
+{
+  "selection_basis": "minimum validation response CE in fixed 1000-window, 30-epoch ablations; no quality scores used",
+  "onehot_setting": "weighted0.15, multi-turn, lr0.004, no dropout, seq256, clip1; plateau and clipping did not activate in initial runs",
+  "best_optional_variant": "embedding16 + assistant-only",
+  "capacity_comparison": "keep one-hot model and weighted objective constant for H64/128/256; size cohorts use24-epoch cap and patience6",
+  "learning_seeds": [
+    42,
+    123
+  ],
+  "reason_for_epoch_budget": "bounded local CPU study; epoch cap is not evidence of convergence",
+  "larger_models_started_after_gru64_ablation": true,
+  "short_response_followup": {
+    "reason": "preliminary GRU64 generations often hit64-character cap; train on naturally short source responses, without truncating or rewriting answers",
+    "available_short_records": 5266,
+    "experiment": "GRU128,5000 windows,original source order,all source assistant responses<=64 chars",
+    "not_an_isolated_parameter_ablation": "selection changes data distribution and record population; compare as a follow-up cohort"
+  }
+}
