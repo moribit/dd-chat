@@ -1,0 +1,15 @@
+{
+  "name": "p2-history-matched",
+  "checkpoint": "runs/phase2/p2-history-matched/best.pt",
+  "checkpoint_sha256": "872b7e932574205cda41c9f2f444cc45c3c0aa05dfb1f8024375278f126413f9",
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "count": 64,
+  "model_stop_rate": 0.578125,
+  "empty_fraction": 0.0,
+  "exact_training_reply_fraction": 0.0,
+  "seen_word_fraction": 0.750019894321365,
+  "repeated_trigram_fraction": 0.2466258567821068,
+  "relevance": null,
+  "fluency": null,
+  "semantic_quality_status": "not scored; automatic metrics do not establish quality"
+}

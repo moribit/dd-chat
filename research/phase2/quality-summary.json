@@ -1,0 +1,332 @@
+{
+  "review_type": "assistant/model-based, non-blinded; not human",
+  "generation_count": 1728,
+  "reviewed_count": 448,
+  "human_reviewed_count": 0,
+  "results": [
+    {
+      "hidden": 64,
+      "runs": [
+        "p2-gru64-n7901-s42",
+        "p2-gru64-n7901-s123"
+      ],
+      "count": 128,
+      "relevance_mean": 0.0390625,
+      "fluency_mean": 0.40625,
+      "unrelated_fraction": 0.9609375,
+      "complete_review": true,
+      "per_training_seed": [
+        {
+          "seed": 42,
+          "relevance": 0.0,
+          "fluency": 0.46875,
+          "unrelated": 1.0
+        },
+        {
+          "seed": 123,
+          "relevance": 0.078125,
+          "fluency": 0.34375,
+          "unrelated": 0.921875
+        }
+      ],
+      "success": false,
+      "categories": {
+        "apple-food": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.375,
+          "unrelated_fraction": 1.0
+        },
+        "astronomy": {
+          "count": 8,
+          "relevance_mean": 0.25,
+          "fluency_mean": 0.625,
+          "unrelated_fraction": 0.75
+        },
+        "color-memory": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.375,
+          "unrelated_fraction": 1.0
+        },
+        "farewell": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.375,
+          "unrelated_fraction": 1.0
+        },
+        "gratitude": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.375,
+          "unrelated_fraction": 1.0
+        },
+        "greeting": {
+          "count": 16,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.3125,
+          "unrelated_fraction": 1.0
+        },
+        "identity": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.5,
+          "unrelated_fraction": 1.0
+        },
+        "leisure": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.375,
+          "unrelated_fraction": 1.0
+        },
+        "loneliness": {
+          "count": 16,
+          "relevance_mean": 0.0625,
+          "fluency_mean": 0.3125,
+          "unrelated_fraction": 0.9375
+        },
+        "nature": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.5,
+          "unrelated_fraction": 1.0
+        },
+        "pet-memory": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.375,
+          "unrelated_fraction": 1.0
+        },
+        "private-observation": {
+          "count": 8,
+          "relevance_mean": 0.25,
+          "fluency_mean": 0.5,
+          "unrelated_fraction": 0.75
+        },
+        "weather": {
+          "count": 16,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.4375,
+          "unrelated_fraction": 1.0
+        }
+      }
+    },
+    {
+      "hidden": 128,
+      "runs": [
+        "p2-gru128-n7901-s42",
+        "p2-gru128-n7901-s123"
+      ],
+      "count": 128,
+      "relevance_mean": 0.0390625,
+      "fluency_mean": 0.6328125,
+      "unrelated_fraction": 0.96875,
+      "complete_review": true,
+      "per_training_seed": [
+        {
+          "seed": 42,
+          "relevance": 0.03125,
+          "fluency": 0.671875,
+          "unrelated": 0.984375
+        },
+        {
+          "seed": 123,
+          "relevance": 0.046875,
+          "fluency": 0.59375,
+          "unrelated": 0.953125
+        }
+      ],
+      "success": false,
+      "categories": {
+        "apple-food": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.75,
+          "unrelated_fraction": 1.0
+        },
+        "astronomy": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.125,
+          "unrelated_fraction": 1.0
+        },
+        "color-memory": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.625,
+          "unrelated_fraction": 1.0
+        },
+        "farewell": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.75,
+          "unrelated_fraction": 1.0
+        },
+        "gratitude": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.875,
+          "unrelated_fraction": 1.0
+        },
+        "greeting": {
+          "count": 16,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.75,
+          "unrelated_fraction": 1.0
+        },
+        "identity": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.75,
+          "unrelated_fraction": 1.0
+        },
+        "leisure": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.375,
+          "unrelated_fraction": 1.0
+        },
+        "loneliness": {
+          "count": 16,
+          "relevance_mean": 0.1875,
+          "fluency_mean": 0.875,
+          "unrelated_fraction": 0.875
+        },
+        "nature": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.375,
+          "unrelated_fraction": 1.0
+        },
+        "pet-memory": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.625,
+          "unrelated_fraction": 1.0
+        },
+        "private-observation": {
+          "count": 8,
+          "relevance_mean": 0.25,
+          "fluency_mean": 0.375,
+          "unrelated_fraction": 0.75
+        },
+        "weather": {
+          "count": 16,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.625,
+          "unrelated_fraction": 1.0
+        }
+      }
+    },
+    {
+      "hidden": 256,
+      "runs": [
+        "p2-gru256-n7901-s42",
+        "p2-gru256-n7901-s123"
+      ],
+      "count": 128,
+      "relevance_mean": 0.1171875,
+      "fluency_mean": 1.0078125,
+      "unrelated_fraction": 0.90625,
+      "complete_review": true,
+      "per_training_seed": [
+        {
+          "seed": 42,
+          "relevance": 0.140625,
+          "fluency": 1.03125,
+          "unrelated": 0.890625
+        },
+        {
+          "seed": 123,
+          "relevance": 0.09375,
+          "fluency": 0.984375,
+          "unrelated": 0.921875
+        }
+      ],
+      "success": false,
+      "categories": {
+        "apple-food": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 1.375,
+          "unrelated_fraction": 1.0
+        },
+        "astronomy": {
+          "count": 8,
+          "relevance_mean": 0.25,
+          "fluency_mean": 0.75,
+          "unrelated_fraction": 0.875
+        },
+        "color-memory": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 1.25,
+          "unrelated_fraction": 1.0
+        },
+        "farewell": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 1.375,
+          "unrelated_fraction": 1.0
+        },
+        "gratitude": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 0.875,
+          "unrelated_fraction": 1.0
+        },
+        "greeting": {
+          "count": 16,
+          "relevance_mean": 0.0,
+          "fluency_mean": 1.0,
+          "unrelated_fraction": 1.0
+        },
+        "identity": {
+          "count": 8,
+          "relevance_mean": 0.25,
+          "fluency_mean": 0.75,
+          "unrelated_fraction": 0.75
+        },
+        "leisure": {
+          "count": 8,
+          "relevance_mean": 0.375,
+          "fluency_mean": 0.875,
+          "unrelated_fraction": 0.75
+        },
+        "loneliness": {
+          "count": 16,
+          "relevance_mean": 0.0625,
+          "fluency_mean": 0.75,
+          "unrelated_fraction": 0.9375
+        },
+        "nature": {
+          "count": 8,
+          "relevance_mean": 0.125,
+          "fluency_mean": 1.125,
+          "unrelated_fraction": 0.875
+        },
+        "pet-memory": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 1.125,
+          "unrelated_fraction": 1.0
+        },
+        "private-observation": {
+          "count": 8,
+          "relevance_mean": 0.0,
+          "fluency_mean": 1.125,
+          "unrelated_fraction": 1.0
+        },
+        "weather": {
+          "count": 16,
+          "relevance_mean": 0.375,
+          "fluency_mean": 1.0,
+          "unrelated_fraction": 0.6875
+        }
+      }
+    }
+  ],
+  "success": false,
+  "unscored_generations": 1280,
+  "separate_formal_grammar_score": null
+}

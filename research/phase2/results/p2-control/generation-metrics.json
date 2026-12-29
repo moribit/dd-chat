@@ -1,0 +1,15 @@
+{
+  "name": "p2-control",
+  "checkpoint": "runs/phase2/p2-control/best.pt",
+  "checkpoint_sha256": "1906757c45013d02cfe4abcb4c9ddf0c913f86e1fc4a8b8f07a6014641b6ce7b",
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "count": 64,
+  "model_stop_rate": 0.609375,
+  "empty_fraction": 0.0,
+  "exact_training_reply_fraction": 0.0,
+  "seen_word_fraction": 0.731912792069042,
+  "repeated_trigram_fraction": 0.2044707260526375,
+  "relevance": null,
+  "fluency": null,
+  "semantic_quality_status": "not scored; automatic metrics do not establish quality"
+}

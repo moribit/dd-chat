@@ -1,0 +1,22 @@
+{
+  "train_single_response_ce": 1.2097438506609388,
+  "test_single_response_ce": 1.3054066323240192,
+  "shuffled_user_response_ce": 1.3115933972083162,
+  "shuffled_user_ce_increase": 0.006186764884297036,
+  "diagnostic_records": 256,
+  "prompt_count": 16,
+  "first_token_distribution_pairwise_total_variation_mean": 0.2123291650786996,
+  "first_token_distribution_pairwise_total_variation_max": 0.48473748564720154,
+  "unique_greedy_replies": 7,
+  "largest_identical_greedy_reply_count": 5,
+  "greedy_reply_counts": {
+    "I WANT TO GO TO THE STARTED.": 2,
+    "IT'S A BIT OFF THE BOOKS AND THE STATION IS TOO BUSY.": 4,
+    "I WOULD LIKE TO HAVE THE PROBLEM?": 1,
+    "I DON'T KNOW WHAT THE NEXT WEEK.": 5,
+    "I WAS THE STREET SOME SECOND AND THE STATION IS TOO BUSY.": 1,
+    "YES, I AM SORRY TO HEAR THAT THE FIRST THE STREET SOME SECOND AN": 1,
+    "I HAVE A SECRET.": 2
+  },
+  "note": "Low variation/repeated replies diagnose weak conditioning; these metrics do not score relevance."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "p2-single",
+  "checkpoint": "runs/phase2/p2-single/best.pt",
+  "checkpoint_sha256": "e9ad64ed54645d89cf605213953f3c560f261daf1756dafd5d2fb646219fd8f2",
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "count": 64,
+  "model_stop_rate": 0.640625,
+  "empty_fraction": 0.0,
+  "exact_training_reply_fraction": 0.0,
+  "seen_word_fraction": 0.651136276917527,
+  "repeated_trigram_fraction": 0.1755418823730949,
+  "relevance": null,
+  "fluency": null,
+  "semantic_quality_status": "not scored; automatic metrics do not establish quality"
+}

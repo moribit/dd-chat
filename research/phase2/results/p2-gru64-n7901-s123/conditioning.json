@@ -1,0 +1,20 @@
+{
+  "train_single_response_ce": 1.408548973184272,
+  "test_single_response_ce": 1.4356637073138026,
+  "shuffled_user_response_ce": 1.4397174194485594,
+  "shuffled_user_ce_increase": 0.004053712134756804,
+  "diagnostic_records": 256,
+  "prompt_count": 16,
+  "first_token_distribution_pairwise_total_variation_mean": 0.24143875881563873,
+  "first_token_distribution_pairwise_total_variation_max": 0.5440826416015625,
+  "unique_greedy_replies": 5,
+  "largest_identical_greedy_reply_count": 12,
+  "greedy_reply_counts": {
+    "DON'T WORRY THE SOME OF THE SAME THE SOME OF THE SAME THE SOME O": 1,
+    "OK. I WANT TO GO TO THE STORE THE SOME OF THE SAME THE SOME OF T": 1,
+    "I DON'T KNOW WHAT I DON'T HAVE A LOT OF THE SAME THE SOME OF THE": 12,
+    "I AM SORRY, I WANT TO GO TO THE STORE THE SOME OF THE SAME THE S": 1,
+    "WHAT ARE YOU GOING TO THE STORE THE SOME OF THE SAME THE SOME OF": 1
+  },
+  "note": "Low variation/repeated replies diagnose weak conditioning; these metrics do not score relevance."
+}

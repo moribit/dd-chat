@@ -6,6 +6,14 @@ Research goal: **Small model. Small device. Real conversation.**
 
 The first executable pipeline trains a character GRU, exports INT8 weights and generates characters through Zinn on an offline Pure Zig CLI. **Current pilot models do not produce reliable, meaningful conversation.** They are numerical/integration baselines, not a finished chat product. There are no hardcoded replies, inference APIs or cloud models. Mo-Bus is a future integration target; dd-chat is independent of its firmware.
 
+## Phase 2 quality research
+
+The [Phase 2 study](research/phase2/README.md) preserves the original baseline and adds 24 FP32 training experiments: data scale, loss/history/scheduler/dropout/embedding studies and GRU64/128/256 with two training seeds. All 1,728 fixed-suite outputs are saved; 448 have explicitly model-based, non-blinded review ratings, **not human scores**.
+
+DailyDialog-derived training data provides 7,901 filtered conversation windows from 4,764 source dialogues. The requested 10,000 was not reached under the fixed holdouts. The new data/model references have **CC BY-NC-SA 4.0** terms and are separate from the original CC0 pilot. They are research artifacts, not commercially cleared Mo-Bus models.
+
+On the same new test corpus GRU128 improves FP32 PPL to 3.67–3.74 and GRU256 to 3.52–3.54, but relevance, memory and fluency thresholds still fail. No model is recommended for deployment. Original model files/defaults and Zinn are unchanged. See [comparison tables and full reproduction](research/phase2/README.md), [all run metrics](research/phase2/comparison.csv), [per-output review records](research/phase2/reviews/), and [new INT8 compatibility references](models/phase2/README.md).
+
 ## Quick start
 
 Zig **0.17.0** is the verified version. Setup downloads public Zinn once at the pinned published revision; the executable itself requires no network.
@@ -86,4 +94,4 @@ Improve the corpus and FP32 conversation quality first. LSTM/projection comparis
 
 ## License
 
-Code: [MIT](LICENSE). Authored pilot data and distributed pilot weights: CC0-1.0. Zinn and its dependencies retain separate notices. See [models](models/README.md) and [dataset](datasets/README.md).
+Code: [MIT](LICENSE). Original authored pilot data and pilot weights: CC0-1.0. Phase 2 DailyDialog-derived data/model references: CC BY-NC-SA 4.0; see their separate notices. Zinn and its dependencies retain separate notices. See [models](models/README.md) and [dataset](datasets/README.md).

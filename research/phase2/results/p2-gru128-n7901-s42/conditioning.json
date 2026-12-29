@@ -1,0 +1,21 @@
+{
+  "train_single_response_ce": 1.2027860649173456,
+  "test_single_response_ce": 1.2908957197269615,
+  "shuffled_user_response_ce": 1.2983287691241827,
+  "shuffled_user_ce_increase": 0.007433049397221225,
+  "diagnostic_records": 256,
+  "prompt_count": 16,
+  "first_token_distribution_pairwise_total_variation_mean": 0.25200253538787365,
+  "first_token_distribution_pairwise_total_variation_max": 0.47728145122528076,
+  "unique_greedy_replies": 6,
+  "largest_identical_greedy_reply_count": 6,
+  "greedy_reply_counts": {
+    "I CAN DO THAT.": 1,
+    "I'M SORRY. I HAVE NO IDEA.": 2,
+    "I AM SORRY TO HEAR THAT.": 6,
+    "I WAS TOO BAD FOR THE COMPANY TO MAKE A LOT OF THE STREET.": 5,
+    "I WOULD LIKE TO SEE THE STATE TO MAKE A LOT OF THE STREET.": 1,
+    "I WANT TO SEE THE STATE TO MAKE A LOT OF THE STREET.": 1
+  },
+  "note": "Low variation/repeated replies diagnose weak conditioning; these metrics do not score relevance."
+}

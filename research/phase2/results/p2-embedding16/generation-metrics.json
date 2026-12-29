@@ -1,0 +1,15 @@
+{
+  "name": "p2-embedding16",
+  "checkpoint": "runs/phase2/p2-embedding16/best.pt",
+  "checkpoint_sha256": "7e7373f1eb18e73d87d2c0a3e135f4ab08ab3c9c8c3c00865fbf31617b7027d7",
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "count": 64,
+  "model_stop_rate": 0.640625,
+  "empty_fraction": 0.0,
+  "exact_training_reply_fraction": 0.0,
+  "seen_word_fraction": 0.7631381078072255,
+  "repeated_trigram_fraction": 0.1896280940410263,
+  "relevance": null,
+  "fluency": null,
+  "semantic_quality_status": "not scored; automatic metrics do not establish quality"
+}

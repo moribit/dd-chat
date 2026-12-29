@@ -1,0 +1,15 @@
+{
+  "name": "p2-short-gru128-n5000-s42",
+  "checkpoint": "runs/phase2/p2-short-gru128-n5000-s42/best.pt",
+  "checkpoint_sha256": "8b1e7e78eb5e1fa8bcccdbd00065521c814ac9ecb02dd8dcca46b3a955db4710",
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "count": 64,
+  "model_stop_rate": 0.875,
+  "empty_fraction": 0.0,
+  "exact_training_reply_fraction": 0.03125,
+  "seen_word_fraction": 0.9262557104353979,
+  "repeated_trigram_fraction": 0.07299091285322064,
+  "relevance": null,
+  "fluency": null,
+  "semantic_quality_status": "not scored; automatic metrics do not establish quality"
+}

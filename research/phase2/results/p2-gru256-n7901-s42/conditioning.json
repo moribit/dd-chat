@@ -1,0 +1,27 @@
+{
+  "train_single_response_ce": 1.027312795525439,
+  "test_single_response_ce": 1.2513283564696567,
+  "shuffled_user_response_ce": 1.2610378500779016,
+  "shuffled_user_ce_increase": 0.009709493608244912,
+  "diagnostic_records": 256,
+  "prompt_count": 16,
+  "first_token_distribution_pairwise_total_variation_mean": 0.4074696384370327,
+  "first_token_distribution_pairwise_total_variation_max": 0.7475295066833496,
+  "unique_greedy_replies": 12,
+  "largest_identical_greedy_reply_count": 2,
+  "greedy_reply_counts": {
+    "IS THAT THE REST.": 1,
+    "I WILL TAKE IT.": 2,
+    "NO, I DON'T KNOW.": 2,
+    "WELL, I HAVE TO SEE THE TIME.": 1,
+    "I HAVE A COMPUTER.": 2,
+    "I HAVE NO IDEA.": 2,
+    "I CAN'T BELIEVE IT.": 1,
+    "I WAS IN THE MARKET.": 1,
+    "AT THE STREET.": 1,
+    "OH, I DON'T KNOW. I CAN'T SEE THE TIME.": 1,
+    "THAT'S A GOOD IDEA.": 1,
+    "I WOULD LIKE TO HAVE A BIT OF THE STREET.": 1
+  },
+  "note": "Low variation/repeated replies diagnose weak conditioning; these metrics do not score relevance."
+}

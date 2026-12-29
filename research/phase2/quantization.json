@@ -1,0 +1,38 @@
+[
+  {
+    "run": "p2-gru64-n7901-s42",
+    "records": 32,
+    "response_tokens": 2923,
+    "fp32_ppl": 4.568411827087402,
+    "int8_ppl": 4.572546074782794,
+    "top1_agreement": 0.9787889154977762,
+    "mean_kl_fp32_to_int8": 0.0010192371767922352,
+    "file_bytes": 28328,
+    "sha256": "c27a7928991bc460a31eabc5504df8ecf28335c55441ce831df4812027354cee",
+    "note": "32-record numerical check, not a conversational quality claim; existing INT8 PTQ only"
+  },
+  {
+    "run": "p2-gru128-n7901-s42",
+    "records": 32,
+    "response_tokens": 2923,
+    "fp32_ppl": 3.906383514404297,
+    "int8_ppl": 3.898758244857793,
+    "top1_agreement": 0.9804994868286008,
+    "mean_kl_fp32_to_int8": 0.0010536422441298743,
+    "file_bytes": 80808,
+    "sha256": "6f4949e58f801713f044f56c25c344c96ce49f4f3a679cee6112eeb16f8283d7",
+    "note": "32-record numerical check, not a conversational quality claim; existing INT8 PTQ only"
+  },
+  {
+    "run": "p2-gru256-n7901-s42",
+    "records": 32,
+    "response_tokens": 2923,
+    "fp32_ppl": 3.7770097255706787,
+    "int8_ppl": 3.772648647023153,
+    "top1_agreement": 0.9781046869654465,
+    "mean_kl_fp32_to_int8": 0.0012269927568714996,
+    "file_bytes": 259496,
+    "sha256": "bcbd7dd3bd7d1adf38f54faf742e13aef8a708c61676678a359fe30db62b0295",
+    "note": "32-record numerical check, not a conversational quality claim; existing INT8 PTQ only"
+  }
+]

@@ -23,3 +23,6 @@ SOFTWARE.
 Authored pilot dataset: CC0-1.0; see datasets/LICENSE.
 Bundled trained pilot model weights: CC0-1.0; see models/README.md.
 Zinn is separately MIT licensed; see deps/zinn/LICENSE after setup.
+
+Phase 2 DailyDialog-derived research data/model references have separate
+CC BY-NC-SA-4.0 terms; see datasets/phase2/LICENSE and models/phase2/README.md.

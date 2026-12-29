@@ -1,0 +1,15 @@
+{
+  "name": "p2-lstm128-n7901-s42",
+  "checkpoint": "runs/phase2/p2-lstm128-n7901-s42/best.pt",
+  "checkpoint_sha256": "6169dae1904a2edfe27eeb321f038567617e35307ac58e4f45f883b8e4fae855",
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "count": 64,
+  "model_stop_rate": 0.671875,
+  "empty_fraction": 0.0,
+  "exact_training_reply_fraction": 0.03125,
+  "seen_word_fraction": 0.9254886389652015,
+  "repeated_trigram_fraction": 0.05891664612089419,
+  "relevance": null,
+  "fluency": null,
+  "semantic_quality_status": "not scored; automatic metrics do not establish quality"
+}

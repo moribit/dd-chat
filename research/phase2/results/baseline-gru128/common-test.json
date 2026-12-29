@@ -1,0 +1,7 @@
+{
+  "response_ce": 2.613363106024753,
+  "response_ppl": 13.644862893879269,
+  "test_records": 256,
+  "sequences_truncated": 32,
+  "note": "Original models trained on pilot; original quality probes may overlap pilot training. New corpus is distinct."
+}

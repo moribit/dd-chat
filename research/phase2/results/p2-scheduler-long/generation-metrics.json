@@ -1,0 +1,15 @@
+{
+  "name": "p2-scheduler-long",
+  "checkpoint": "runs/phase2/p2-scheduler-long/best.pt",
+  "checkpoint_sha256": "ad51988ad4f5b77a76c490f3558cd434b81a403efb24c2dec3c6d59ef4721da7",
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "count": 64,
+  "model_stop_rate": 0.765625,
+  "empty_fraction": 0.0,
+  "exact_training_reply_fraction": 0.0,
+  "seen_word_fraction": 0.8569790452602952,
+  "repeated_trigram_fraction": 0.07626831875909168,
+  "relevance": null,
+  "fluency": null,
+  "semantic_quality_status": "not scored; automatic metrics do not establish quality"
+}

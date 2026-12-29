@@ -1,0 +1,27 @@
+{
+  "train_single_response_ce": 1.0492746766058787,
+  "test_single_response_ce": 1.2426124463628934,
+  "shuffled_user_response_ce": 1.2643206684843686,
+  "shuffled_user_ce_increase": 0.021708222121475274,
+  "diagnostic_records": 256,
+  "prompt_count": 16,
+  "first_token_distribution_pairwise_total_variation_mean": 0.42463903756191335,
+  "first_token_distribution_pairwise_total_variation_max": 0.7240637540817261,
+  "unique_greedy_replies": 12,
+  "largest_identical_greedy_reply_count": 3,
+  "greedy_reply_counts": {
+    "WE HAVE A LOT OF THINGS AND THE SAME WITH A BIG DEAL.": 1,
+    "NO.": 1,
+    "I WANT TO GO TO THE SUPERMARKET.": 2,
+    "NO, I DON'T THINK SO.": 1,
+    "I DON'T KNOW WHAT TO DO.": 3,
+    "THE RENT IS A BIT TWO DOWN THE STREET.": 1,
+    "IT'S A PROBLEM.": 2,
+    "I DON'T KNOW. WHERE IS THE PROBLEM?": 1,
+    "I HAVE A COURT WATCH A LOT OF COMPUTER WITH THE BUSINESS.": 1,
+    "I AM SORRY. I CAN'T BELIEVE IT.": 1,
+    "OF COURSE. I WILL BE ABLE TO GO TO THE STATES.": 1,
+    "I HAVE A SUNDAY AND I WANT TO GO TO THE SUPERMARKET.": 1
+  },
+  "note": "Low variation/repeated replies diagnose weak conditioning; these metrics do not score relevance."
+}

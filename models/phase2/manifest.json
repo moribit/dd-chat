@@ -1,0 +1,48 @@
+{
+  "format": "ZNR1-v1",
+  "tokenizer": "dd-chat-char-v1",
+  "license": "CC-BY-NC-SA-4.0",
+  "purpose": "research compatibility references; conversational quality criteria NOT met",
+  "selection": "fixed training seed42 for all capacities, not best generation examples",
+  "models": [
+    {
+      "file": "gru64-s42.zinn",
+      "sha256": "c27a7928991bc460a31eabc5504df8ecf28335c55441ce831df4812027354cee",
+      "bytes": 28328,
+      "parameters": 25265,
+      "training_run": "p2-gru64-n7901-s42",
+      "fp32_checkpoint_local": "runs/phase2/p2-gru64-n7901-s42/best.pt",
+      "workspace_bytes": 256,
+      "state_bytes": 128,
+      "fp32_parameter_bytes": 101060,
+      "training_records": 7901,
+      "source_dialogues": 4764
+    },
+    {
+      "file": "gru128-s42.zinn",
+      "sha256": "6f4949e58f801713f044f56c25c344c96ce49f4f3a679cee6112eeb16f8283d7",
+      "bytes": 80808,
+      "parameters": 75057,
+      "training_run": "p2-gru128-n7901-s42",
+      "fp32_checkpoint_local": "runs/phase2/p2-gru128-n7901-s42/best.pt",
+      "workspace_bytes": 512,
+      "state_bytes": 256,
+      "fp32_parameter_bytes": 300228,
+      "training_records": 7901,
+      "source_dialogues": 4764
+    },
+    {
+      "file": "gru256-s42.zinn",
+      "sha256": "bcbd7dd3bd7d1adf38f54faf742e13aef8a708c61676678a359fe30db62b0295",
+      "bytes": 259496,
+      "parameters": 248369,
+      "training_run": "p2-gru256-n7901-s42",
+      "fp32_checkpoint_local": "runs/phase2/p2-gru256-n7901-s42/best.pt",
+      "workspace_bytes": 1024,
+      "state_bytes": 512,
+      "fp32_parameter_bytes": 993476,
+      "training_records": 7901,
+      "source_dialogues": 4764
+    }
+  ]
+}

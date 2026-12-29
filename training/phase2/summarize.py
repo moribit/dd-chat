@@ -84,7 +84,7 @@ def summarize():
     path.write_text(json.dumps(rows,indent=2)+"\n")
     if rows:
         stream=io.StringIO()
-        writer=csv.DictWriter(stream,fieldnames=list(rows[0]))
+        writer=csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator="\n")
         writer.writeheader();writer.writerows(rows)
         (base/"comparison.csv").write_text(stream.getvalue())
     return rows

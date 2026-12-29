@@ -1,0 +1,15 @@
+{
+  "name": "p2-patience8",
+  "checkpoint": "runs/phase2/p2-patience8/best.pt",
+  "checkpoint_sha256": "46a7eaa24dee2df085b87b0449be63c293fbc313820a00dee7c9a5d7b04c6ec1",
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "count": 64,
+  "model_stop_rate": 0.890625,
+  "empty_fraction": 0.0,
+  "exact_training_reply_fraction": 0.0,
+  "seen_word_fraction": 0.8400198976370852,
+  "repeated_trigram_fraction": 0.05661644498195641,
+  "relevance": null,
+  "fluency": null,
+  "semantic_quality_status": "not scored; automatic metrics do not establish quality"
+}

@@ -19,3 +19,7 @@ Temperature 0 is greedy. Positive temperature uses max-subtracted Q12 logits, fi
 ## Deferred choices
 
 LSTM model definition is available for Python baseline experiments; there is no LSTM Zinn exporter/runtime yet. Projected LSTM, embedding, recurrent INT4, QAT, stacked models and Extended capacity are deferred until a substantially better corpus justifies extra kernels. Transformer and full ONNX/GGUF support would add unproven cost to the current microcontroller target. Portable C was selected over generated per-model C to allow model exchange and a small maintained parser. Xtensa-native Zig and target SIMD remain optional; no speed/power guarantee follows from host results.
+
+## Phase 2 research extension
+
+[Phase 2](../research/phase2/README.md) compares optional training-only input/output dropout and learned character embeddings while preserving the default one-hot module and checkpoint keys. A learned embedding is folded into input weights (`W_ih @ E.T`) before the existing ZNR1 exporter, so no embedding operator, model version or Zinn change is required. LSTM remains FP32 research only and is not exported. Original pilot configurations/results remain reproducible and model defaults are unchanged.

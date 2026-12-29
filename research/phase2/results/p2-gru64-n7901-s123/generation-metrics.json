@@ -1,0 +1,15 @@
+{
+  "name": "p2-gru64-n7901-s123",
+  "checkpoint": "runs/phase2/p2-gru64-n7901-s123/best.pt",
+  "checkpoint_sha256": "28784957db4e7fe9c8732a2fe68d19d660a432714f60ff0c8a456c25545b9fff",
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "count": 64,
+  "model_stop_rate": 0.578125,
+  "empty_fraction": 0.0,
+  "exact_training_reply_fraction": 0.0,
+  "seen_word_fraction": 0.9049622252747253,
+  "repeated_trigram_fraction": 0.11457435473007678,
+  "relevance": null,
+  "fluency": null,
+  "semantic_quality_status": "not scored; automatic metrics do not establish quality"
+}

@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-30",
+  "host": "Apple M2 macOS CPU",
+  "baseline_tag": "phase1-baseline",
+  "zinn_unchanged_commit": "759525e4ebb18d5b664ac73d4193b6e04e10e6e3",
+  "new_training_runs": 24,
+  "evaluated_runs_with_baselines": 27,
+  "generated_replies": 1728,
+  "model_reviewed_replies": 448,
+  "human_reviewed_replies": 0,
+  "python_tests": 10,
+  "native_tests": 6,
+  "zinn_tests": 61,
+  "zinn_compile_fail_cases": 18,
+  "all_original_model_sha256_unchanged": true,
+  "regenerated_corpus_sha256_matches_every_training_report": true,
+  "fixed_evaluation_hash_unchanged": true,
+  "zig_c_python_new_and_legacy_traces": "64-step full logits/state byte identity, ASan/UBSan PASS",
+  "formats": "unchanged ZNR1 v1; legacy checkpoint compatibility maintained",
+  "new_zinn_operations": 0,
+  "unverified": [
+    "human/blinded semantic review",
+    "formal standalone grammar scoring",
+    "Linux/remote GitHub Actions execution",
+    "MPS",
+    "ESP32-S3 timing, memory high-water and power"
+  ],
+  "conversational_success": false,
+  "all_1728_generated_replies_and_stops_replayed_identically": true,
+  "generation_replay_manifest": "generation-replay.json"
+}

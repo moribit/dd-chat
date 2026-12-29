@@ -1,0 +1,15 @@
+{
+  "name": "p2-assistant",
+  "checkpoint": "runs/phase2/p2-assistant/best.pt",
+  "checkpoint_sha256": "e74312ae0c3fc04e6b2ffc7544dded942487b36103c2734634a6203296dc6fa3",
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "count": 64,
+  "model_stop_rate": 0.59375,
+  "empty_fraction": 0.0,
+  "exact_training_reply_fraction": 0.015625,
+  "seen_word_fraction": 0.6995177999084249,
+  "repeated_trigram_fraction": 0.16541138632872504,
+  "relevance": null,
+  "fluency": null,
+  "semantic_quality_status": "not scored; automatic metrics do not establish quality"
+}

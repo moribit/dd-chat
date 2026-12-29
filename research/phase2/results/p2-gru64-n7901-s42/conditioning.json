@@ -1,0 +1,18 @@
+{
+  "train_single_response_ce": 1.4085945069653167,
+  "test_single_response_ce": 1.4386547542271149,
+  "shuffled_user_response_ce": 1.4422342728340825,
+  "shuffled_user_ce_increase": 0.003579518606967591,
+  "diagnostic_records": 256,
+  "prompt_count": 16,
+  "first_token_distribution_pairwise_total_variation_mean": 0.215798532217741,
+  "first_token_distribution_pairwise_total_variation_max": 0.6150290369987488,
+  "unique_greedy_replies": 3,
+  "largest_identical_greedy_reply_count": 14,
+  "greedy_reply_counts": {
+    "I WOULD BE A LOT TO THE TRUCK TO THE TRUCK.": 14,
+    "NO, I DON'T KNOW WHAT IS THE MONTH OF THE MONTH OF THE MONTH OF ": 1,
+    "I WAS A LOT A LOT AND IT IS A LOT AND IT IS A LOT AND IT IS A LO": 1
+  },
+  "note": "Low variation/repeated replies diagnose weak conditioning; these metrics do not score relevance."
+}

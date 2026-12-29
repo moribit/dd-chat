@@ -1,0 +1,15 @@
+{
+  "name": "baseline-gru32",
+  "checkpoint": "runs/gru32/best.pt",
+  "checkpoint_sha256": "3f7ba4b6f08191d7a123445f2999d1d59cafaebe90d8356eb591db45ce39027d",
+  "evaluation_set_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "count": 64,
+  "model_stop_rate": 0.65625,
+  "empty_fraction": 0.0,
+  "exact_training_reply_fraction": 0.0,
+  "seen_word_fraction": 0.6712424294455545,
+  "repeated_trigram_fraction": 0.18288095612216365,
+  "relevance": null,
+  "fluency": null,
+  "semantic_quality_status": "not scored; automatic metrics do not establish quality"
+}
