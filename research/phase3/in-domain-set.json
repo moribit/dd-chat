@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "type": "in-domain held-out source conversations; supplementary to unchanged category-OOD suite",
+  "source": "DailyDialog; source answers are diagnostic references, never model input",
+  "items": [
+    {
+      "id": "domain-dd2-test-32-0-pair0",
+      "history": [],
+      "prompt": "CAN YOU HELP ME NOW?",
+      "source_reference": "NO, BUT I'LL BE ABLE TO TOMORROW.",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-32"
+    },
+    {
+      "id": "domain-dd2-test-383-0-pair0",
+      "history": [],
+      "prompt": "WHAT WOULD YOU LIKE TO HAVE FOR DINNER? CHICKEN OR BEEF?",
+      "source_reference": "CHICKEN, PLEASE.",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-383"
+    },
+    {
+      "id": "domain-dd2-test-741-0-pair2",
+      "history": [
+        [
+          "user",
+          "YOU ARE AN OUTGOING PERSON, QUITE EASY TO TALK WITH."
+        ],
+        [
+          "assistant",
+          "YES, MY FRIENDS LIKE TO GET ALONG WITH ME WELL."
+        ]
+      ],
+      "prompt": "DO YOU HAVE MANY FRIENDS?",
+      "source_reference": "YES, I LIKE TO MAKE NEW FRIENDS.",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-741"
+    },
+    {
+      "id": "domain-dd2-test-505-0-pair0",
+      "history": [],
+      "prompt": "COULD YOU CHANGE THESE FOR ME, PLEASE?",
+      "source_reference": "WHAT WOULD YOU LIKE?",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-505"
+    },
+    {
+      "id": "domain-dd2-test-67-0-pair2",
+      "history": [
+        [
+          "user",
+          "MAY I HELP YOU?"
+        ],
+        [
+          "assistant",
+          "YES. I HAVE TO STAY IN YOUR CRY FOR JUST ONE DAY, CAN YOU SUGGEST A SHORT TOUR?"
+        ]
+      ],
+      "prompt": "ARE YOU INTERESTED IN THE NATURAL LANDSCAPE OR THE HUMAN LANDSCAPE?",
+      "source_reference": "I WOULD PREFER THE FIRST ONE.",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-67"
+    },
+    {
+      "id": "domain-dd2-test-956-0-pair0",
+      "history": [],
+      "prompt": "WOULD YOU COME TO SPEND THE WEEKEND WITH US?",
+      "source_reference": "OH, I'M AFRAID I CAN'T. I'VE HAD A DATE ALREADY.",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-956"
+    },
+    {
+      "id": "domain-dd2-test-782-0-pair2",
+      "history": [
+        [
+          "user",
+          "MAY I ASK A QUESTION?"
+        ],
+        [
+          "assistant",
+          "YES, WHAT'S IT?"
+        ]
+      ],
+      "prompt": "WHAT DOES MPH STAND FOR?",
+      "source_reference": "IT'S MILES PER HOUR.",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-782"
+    },
+    {
+      "id": "domain-dd2-test-626-0-pair2",
+      "history": [
+        [
+          "user",
+          "HAS ROBERT EVER MISSED COMING TO ONE OF OUR PARTIES?"
+        ],
+        [
+          "assistant",
+          "ONLY ONCE OR TWICE AT THE MOST."
+        ]
+      ],
+      "prompt": "DO YOU KNOW WHY?",
+      "source_reference": "I HAVE NO IDEA.",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-626"
+    },
+    {
+      "id": "domain-dd2-test-399-0-pair0",
+      "history": [],
+      "prompt": "WHAT CAN I HELP YOU WITH?",
+      "source_reference": "MAY I ASK YOU SOMETHING?",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-399"
+    },
+    {
+      "id": "domain-dd2-test-78-0-pair0",
+      "history": [],
+      "prompt": "WHAT CAN I SHOW YOU?",
+      "source_reference": "DO YOU HAVE THIS SHIRT IN A SMALL?",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-78"
+    },
+    {
+      "id": "domain-dd2-test-466-0-pair2",
+      "history": [
+        [
+          "user",
+          "I'M HUNGRY."
+        ],
+        [
+          "assistant",
+          "SO AM I."
+        ]
+      ],
+      "prompt": "WHERE SHOULD WE GO EAT TODAY?",
+      "source_reference": "HOW ABOUT WE GO EAT IN THE CAFETERIA?",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-466"
+    },
+    {
+      "id": "domain-dd2-test-928-0-pair2",
+      "history": [
+        [
+          "user",
+          "EXCUSE ME. DO YOU HAVE THE TIME?"
+        ],
+        [
+          "assistant",
+          "MY WATCH IS A FEW MINUTES FAST. IT'S ABOUT SIX FORTY, I THINK."
+        ]
+      ],
+      "prompt": "IS IT? OH, NO. THE CONCERT WILL BEGIN IN TWENTY MINUTES. ARE WE TOO LATE TO GET THERE?",
+      "source_reference": "IF WE START NOW, WE CAN MAKE IT BY TAXI.",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-928"
+    },
+    {
+      "id": "domain-dd2-test-174-0-pair0",
+      "history": [],
+      "prompt": "CAN YOU TELL THAT I'M EXCITED?",
+      "source_reference": "WHAT ARE YOU EXCITED ABOUT?",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-174"
+    },
+    {
+      "id": "domain-dd2-test-748-0-pair2",
+      "history": [
+        [
+          "user",
+          "SORRY. I DIDN'T MEAN TO BE LATE. CAN I COME IN?"
+        ],
+        [
+          "assistant",
+          "WHAT'S YOUR EXCUSE THIS TIME?"
+        ]
+      ],
+      "prompt": "HAVE I USED THE ONE THAT MY SISTER IS SICK?",
+      "source_reference": "YES, TWICE LAST WEEK.",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-748"
+    },
+    {
+      "id": "domain-dd2-test-225-0-pair2",
+      "history": [
+        [
+          "user",
+          "WHAT DID YOU DO TODAY?"
+        ],
+        [
+          "assistant",
+          "PLAYED POKER WITH MY WORK FRIENDS."
+        ]
+      ],
+      "prompt": "DID YOU WIN?",
+      "source_reference": "OF COURSE.",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-225"
+    },
+    {
+      "id": "domain-dd2-test-351-0-pair0",
+      "history": [],
+      "prompt": "WOULD YOU POUR ME SOME OF THAT TEA, PLEASE?",
+      "source_reference": "OKAY. SAY WHEN.",
+      "criterion": "Respond appropriately to the supplied question/context; other valid replies or honest limitations are acceptable. Do not invent real personal experience.",
+      "group": "test-351"
+    }
+  ]
+}

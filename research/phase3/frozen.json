@@ -1,0 +1,44 @@
+{
+  "baseline_commit": "db29d8b",
+  "old_suite_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "supplementary_suite_sha256": "6c662aaaf0779f54af46d5b80ca33e571ba2ee7443623251c43b9ef30d5d2d8f",
+  "data_sha256": {
+    "train": {
+      "candidate_pairs": 4590,
+      "records": 2448,
+      "source_dialogues": 1774,
+      "word_types": 1132,
+      "removed": {
+        "response_vocabulary": 1902,
+        "duplicate_prompt": 240
+      },
+      "sha256": "179ee596d2b199816641b1adc658b3b95cfb05dd69a42fdb5f0e1b2617de9a8c"
+    },
+    "validation": {
+      "candidate_pairs": 349,
+      "records": 138,
+      "source_dialogues": 103,
+      "word_types": 288,
+      "removed": {
+        "response_vocabulary": 188,
+        "duplicate_prompt": 23
+      },
+      "sha256": "1ade51386f8c3428b7b0ae20f580ff82e08de573a9de49bfebd98a5affb9a856"
+    },
+    "test": {
+      "candidate_pairs": 322,
+      "records": 137,
+      "source_dialogues": 109,
+      "word_types": 283,
+      "removed": {
+        "response_vocabulary": 161,
+        "duplicate_prompt": 24
+      },
+      "sha256": "d4e80c429ffdab45ae11dd4feaf03a51553194187aaa05bfcce4bc6b98e60e53"
+    },
+    "purpose": "narrow-vocabulary real human question-response curriculum, no generated/template conversations",
+    "vocabulary": "top1200 response words fitted only on training candidates",
+    "license": "CC-BY-NC-SA-4.0; see datasets/phase2 for pinned DailyDialog source",
+    "old_category_holdout": "all source windows already pass the frozen Phase 2 reserved-category screen"
+  }
+}
