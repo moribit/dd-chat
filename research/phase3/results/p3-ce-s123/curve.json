@@ -1,0 +1,146 @@
+[
+  {
+    "epoch": 1,
+    "loss": 1.029884738581521,
+    "validation": {
+      "response_ce": 1.0836416655692502,
+      "candidate_ce": 1.0908460375191509,
+      "candidate_accuracy": 0.391304347826087
+    },
+    "selection": 1.3018108730730804,
+    "lr": 0.001,
+    "seconds": 4.621211332967505
+  },
+  {
+    "epoch": 2,
+    "loss": 0.9955221731941422,
+    "validation": {
+      "response_ce": 1.0780475174171338,
+      "candidate_ce": 1.0891048770019973,
+      "candidate_accuracy": 0.391304347826087
+    },
+    "selection": 1.2958684928175332,
+    "lr": 0.001,
+    "seconds": 9.128605457954109
+  },
+  {
+    "epoch": 3,
+    "loss": 0.9792016380793088,
+    "validation": {
+      "response_ce": 1.078441578408946,
+      "candidate_ce": 1.0858660729035088,
+      "candidate_accuracy": 0.427536231884058
+    },
+    "selection": 1.2956147929896478,
+    "lr": 0.001,
+    "seconds": 13.578814540989697
+  },
+  {
+    "epoch": 4,
+    "loss": 0.9651261660959813,
+    "validation": {
+      "response_ce": 1.0779610647671465,
+      "candidate_ce": 1.0868177586707517,
+      "candidate_accuracy": 0.4275362323159757
+    },
+    "selection": 1.2953246165012968,
+    "lr": 0.001,
+    "seconds": 17.92082775000017
+  },
+  {
+    "epoch": 5,
+    "loss": 0.9528160420331088,
+    "validation": {
+      "response_ce": 1.0776112425154534,
+      "candidate_ce": 1.0813747057016345,
+      "candidate_accuracy": 0.427536231884058
+    },
+    "selection": 1.2938861836557802,
+    "lr": 0.001,
+    "seconds": 22.405691916006617
+  },
+  {
+    "epoch": 6,
+    "loss": 0.9420469550343303,
+    "validation": {
+      "response_ce": 1.0773564577102661,
+      "candidate_ce": 1.0807486323342808,
+      "candidate_accuracy": 0.3985507250695989
+    },
+    "selection": 1.2935061841771223,
+    "lr": 0.001,
+    "seconds": 26.872900374932215
+  },
+  {
+    "epoch": 7,
+    "loss": 0.9306932463274373,
+    "validation": {
+      "response_ce": 1.079786976178487,
+      "candidate_ce": 1.085927622905676,
+      "candidate_accuracy": 0.40579710188119306
+    },
+    "selection": 1.2969725007596222,
+    "lr": 0.001,
+    "seconds": 31.39134433295112
+  },
+  {
+    "epoch": 8,
+    "loss": 0.9209394919407832,
+    "validation": {
+      "response_ce": 1.0808728328649548,
+      "candidate_ce": 1.0815057858176853,
+      "candidate_accuracy": 0.3768115946348163
+    },
+    "selection": 1.297173990028492,
+    "lr": 0.001,
+    "seconds": 35.78249499993399
+  },
+  {
+    "epoch": 9,
+    "loss": 0.9112157914545629,
+    "validation": {
+      "response_ce": 1.0846914623094641,
+      "candidate_ce": 1.0864961423735688,
+      "candidate_accuracy": 0.4130434786927873
+    },
+    "selection": 1.3019906907841778,
+    "lr": 0.001,
+    "seconds": 40.14762008294929
+  },
+  {
+    "epoch": 10,
+    "loss": 0.9024004208577143,
+    "validation": {
+      "response_ce": 1.0878748617310454,
+      "candidate_ce": 1.0824770443681357,
+      "candidate_accuracy": 0.4057971023131108
+    },
+    "selection": 1.3043702706046725,
+    "lr": 0.001,
+    "seconds": 44.57333183300216
+  },
+  {
+    "epoch": 11,
+    "loss": 0.8833013502034274,
+    "validation": {
+      "response_ce": 1.084439690562262,
+      "candidate_ce": 1.0838490741840308,
+      "candidate_accuracy": 0.3985507255015166
+    },
+    "selection": 1.3012095053990682,
+    "lr": 0.0005,
+    "seconds": 48.98956795793492
+  },
+  {
+    "epoch": 12,
+    "loss": 0.8768303123387423,
+    "validation": {
+      "response_ce": 1.0868816341179004,
+      "candidate_ce": 1.079696624175362,
+      "candidate_accuracy": 0.4057971023131108
+    },
+    "selection": 1.302820958952973,
+    "lr": 0.0005,
+    "seconds": 53.41166079090908
+  }
+]

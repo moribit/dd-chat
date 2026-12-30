@@ -1,0 +1,55 @@
+{
+  "scope": "Exploratory legacy-suite greedy comparison: all16 prompts, both training seeds; additionally all sampling seeds for2 unknown questions",
+  "review_type": "Codex assistant/model-based, non-blinded, not human",
+  "new_ratings": 88,
+  "reused_text_identical_baseline_ratings": 128,
+  "total_reviewed_outputs": 216,
+  "human_reviews": 0,
+  "fp32_outputs": 2800,
+  "other_outputs_semantically_unscored": 2584,
+  "groups": [
+    {
+      "greedy_relevance": 0.09375,
+      "greedy_fluency": 1.4375,
+      "greedy_unrelated": 0.9375,
+      "old_model_stop": 0.8203125,
+      "unknown_appropriate_fraction": 0.0,
+      "group": "Phase2 baseline",
+      "runs": [
+        "baseline-s42",
+        "baseline-s123"
+      ],
+      "greedy_cases": 32,
+      "unknown_cases": 16
+    },
+    {
+      "greedy_relevance": 0.4375,
+      "greedy_fluency": 1.84375,
+      "greedy_unrelated": 0.65625,
+      "old_model_stop": 0.953125,
+      "unknown_appropriate_fraction": 0.0625,
+      "group": "Short-QA CE",
+      "runs": [
+        "p3-ce-s42",
+        "p3-ce-s123"
+      ],
+      "greedy_cases": 32,
+      "unknown_cases": 16
+    },
+    {
+      "greedy_relevance": 0.375,
+      "greedy_fluency": 1.1875,
+      "greedy_unrelated": 0.6875,
+      "old_model_stop": 0.875,
+      "unknown_appropriate_fraction": 0.25,
+      "group": "Conditional InfoNCE",
+      "runs": [
+        "p3-contrast-s42",
+        "p3-contrast-s123"
+      ],
+      "greedy_cases": 32,
+      "unknown_cases": 16
+    }
+  ],
+  "original_conversation_success": false
+}

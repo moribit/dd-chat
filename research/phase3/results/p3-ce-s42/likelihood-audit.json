@@ -1,0 +1,10 @@
+{
+  "response_tokens": 4000,
+  "response_ce": 0.9771228332519531,
+  "response_ppl": 2.6568011747616427,
+  "tie_adjusted_candidate_accuracy": 0.43795620437956206,
+  "tied_examples": 0,
+  "records": 137,
+  "run": "p3-ce-s42",
+  "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+}

@@ -1,0 +1,10 @@
+{
+  "artifact_sha256": {
+    "datasets/phase3/grounded-cc0.jsonl": "a2ee296f259ddd81004459aa4caa8b6ce053de8eb196158a39d1f15bf0e44047",
+    "datasets/phase3/grounded-splits.json": "1e3771c59259d46db43fd3a5af9ca8befb07cfc734cde06deb46ab5019f7429d",
+    "research/phase3/grounded-counterfactual-set.json": "f0feef8d064dc690a731c9e4fb59b828868bfca98062b7a200866af7f240a978",
+    "research/phase3/grounded-validation-set.json": "5f46c2163e22a6c28bb04e0c0b46f239c5eb2a28f714b13e4cd42ba9a8ac0664"
+  },
+  "authored_data_commit_before_training": "8e39cf7",
+  "note": "Records artifacts actually used; validation first-token follow-up was written before its runs, committed with results."
+}

@@ -1,0 +1,22 @@
+{
+  "count": 72,
+  "decodings": {
+    "None": {
+      "first_word_accuracy": 0.16666666666666666,
+      "both_case_pair_accuracy": 0.0
+    },
+    "1": {
+      "first_word_accuracy": 0.16666666666666666,
+      "both_case_pair_accuracy": 0.0
+    },
+    "42": {
+      "first_word_accuracy": 0.16666666666666666,
+      "both_case_pair_accuracy": 0.0
+    },
+    "123": {
+      "first_word_accuracy": 0.0,
+      "both_case_pair_accuracy": 0.0
+    }
+  },
+  "caveat": "Proxy only: contradictory suffixes or irrelevant full sentences can still fail. Constant YES/NO gets50% first-word and0% paired accuracy."
+}

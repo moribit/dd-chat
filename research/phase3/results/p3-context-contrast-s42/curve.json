@@ -1,0 +1,98 @@
+[
+  {
+    "epoch": 1,
+    "loss": 1.5605615903804828,
+    "validation": {
+      "response_ce": 1.0834348374518796,
+      "candidate_ce": 1.0563480681267337,
+      "candidate_accuracy": 0.4347826095594876
+    },
+    "selection": 1.2947044510772263,
+    "lr": 0.001,
+    "seconds": 13.534709541941993
+  },
+  {
+    "epoch": 2,
+    "loss": 1.4656323086131702,
+    "validation": {
+      "response_ce": 1.0965106504550879,
+      "candidate_ce": 1.0284639890643135,
+      "candidate_accuracy": 0.5217391308667003
+    },
+    "selection": 1.3022034482679505,
+    "lr": 0.001,
+    "seconds": 29.11059454199858
+  },
+  {
+    "epoch": 3,
+    "loss": 1.386687876342179,
+    "validation": {
+      "response_ce": 1.1095569755720056,
+      "candidate_ce": 1.0253938747488933,
+      "candidate_accuracy": 0.434782608911611
+    },
+    "selection": 1.3146357505217843,
+    "lr": 0.001,
+    "seconds": 45.12418483395595
+  },
+  {
+    "epoch": 4,
+    "loss": 1.3211777968840166,
+    "validation": {
+      "response_ce": 1.1303068243938943,
+      "candidate_ce": 1.024074043052784,
+      "candidate_accuracy": 0.47826086999713513
+    },
+    "selection": 1.335121633004451,
+    "lr": 0.001,
+    "seconds": 62.351179874967784
+  },
+  {
+    "epoch": 5,
+    "loss": 1.256940230146631,
+    "validation": {
+      "response_ce": 1.1459395574486775,
+      "candidate_ce": 0.9903522747150366,
+      "candidate_accuracy": 0.4565217395623525
+    },
+    "selection": 1.344010012391685,
+    "lr": 0.001,
+    "seconds": 78.44858216692228
+  },
+  {
+    "epoch": 6,
+    "loss": 1.1712235955448893,
+    "validation": {
+      "response_ce": 1.1543706240861311,
+      "candidate_ce": 1.0027261488679526,
+      "candidate_accuracy": 0.46376811615798785
+    },
+    "selection": 1.3549158538597217,
+    "lr": 0.0005,
+    "seconds": 91.42668454197701
+  },
+  {
+    "epoch": 7,
+    "loss": 1.1193729530681262,
+    "validation": {
+      "response_ce": 1.1628460642220317,
+      "candidate_ce": 0.9923844786657803,
+      "candidate_accuracy": 0.48550724659277045
+    },
+    "selection": 1.3613229599551877,
+    "lr": 0.0005,
+    "seconds": 100.38344074995257
+  },
+  {
+    "epoch": 8,
+    "loss": 1.0791123927413644,
+    "validation": {
+      "response_ce": 1.1740233120710954,
+      "candidate_ce": 1.0118285884027896,
+      "candidate_accuracy": 0.507246377027553
+    },
+    "selection": 1.3763890297516534,
+    "lr": 0.0005,
+    "seconds": 109.28830945899244
+  }
+]

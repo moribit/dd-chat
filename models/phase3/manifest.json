@@ -1,0 +1,27 @@
+{
+  "purpose": "Style/compatibility research references; original conversational quality thresholds NOT met",
+  "format": "ZNR1-v1 unchanged",
+  "license": "CC-BY-NC-SA-4.0, inherited research data/pretraining conditions",
+  "models": [
+    {
+      "file": "ce-gru128-s42.zinn",
+      "sha256": "950cfd18fe506da3ecb6f6186e84765a15d368b4a25768d0b7cbb3ca3f5e1853",
+      "bytes": 80808,
+      "parameters": 75057,
+      "workspace_bytes": 512,
+      "state_bytes": 256,
+      "training_run": "p3-ce-s42",
+      "fp32_checkpoint_local": "runs/phase3/p3-ce-s42/best.pt"
+    },
+    {
+      "file": "ce-gru128-s123.zinn",
+      "sha256": "16ecf2e61984217904afc5e4753cd76aa75afc00176ce98b717c4a0c4266d742",
+      "bytes": 80808,
+      "parameters": 75057,
+      "workspace_bytes": 512,
+      "state_bytes": 256,
+      "training_run": "p3-ce-s123",
+      "fp32_checkpoint_local": "runs/phase3/p3-ce-s123/best.pt"
+    }
+  ]
+}

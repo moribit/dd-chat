@@ -1,0 +1,144 @@
+[
+  {
+    "response_tokens": 4000,
+    "response_ce": 1.0434931335449218,
+    "response_ppl": 2.839117128353665,
+    "tie_adjusted_candidate_accuracy": 0.41605839416058393,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "baseline-s123",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 1.0202075576782226,
+    "response_ppl": 2.7737704215697767,
+    "tie_adjusted_candidate_accuracy": 0.41605839416058393,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "baseline-s42",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 1.0119955520629882,
+    "response_ppl": 2.751085475229491,
+    "tie_adjusted_candidate_accuracy": 0.40145985401459855,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "p3-ce-s123",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 0.9771228332519531,
+    "response_ppl": 2.6568011747616427,
+    "tie_adjusted_candidate_accuracy": 0.43795620437956206,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "p3-ce-s42",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 0.9948748779296875,
+    "response_ppl": 2.7043859417413136,
+    "tie_adjusted_candidate_accuracy": 0.43795620437956206,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "p3-context-ce-s42",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 1.010597396850586,
+    "response_ppl": 2.747241718442988,
+    "tie_adjusted_candidate_accuracy": 0.46715328467153283,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "p3-context-contrast-s42",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 1.0234488372802735,
+    "response_ppl": 2.782775573281332,
+    "tie_adjusted_candidate_accuracy": 0.3795620437956204,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "p3-contrast-s123",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 0.9928174362182617,
+    "response_ppl": 2.69882754530008,
+    "tie_adjusted_candidate_accuracy": 0.46715328467153283,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "p3-contrast-s42",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 1.2846527252197266,
+    "response_ppl": 3.6134128921356825,
+    "tie_adjusted_candidate_accuracy": 0.38686131386861317,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "p3-first-context_gru-s42",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 1.098668197631836,
+    "response_ppl": 3.0001677315799844,
+    "tie_adjusted_candidate_accuracy": 0.41605839416058393,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "p3-first-gru-s42",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 1.029543312072754,
+    "response_ppl": 2.7997869138050446,
+    "tie_adjusted_candidate_accuracy": 0.48905109489051096,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "p3-frozen-a01-s42",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit.",
+    "frozen_decoder_original_blocks_bit_identical": true
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 1.051388931274414,
+    "response_ppl": 2.861622956739367,
+    "tie_adjusted_candidate_accuracy": 0.4233576642335766,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "p3-frozen-a05-s42",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit.",
+    "frozen_decoder_original_blocks_bit_identical": true
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 1.0301996841430665,
+    "response_ppl": 2.8016252189781805,
+    "tie_adjusted_candidate_accuracy": 0.41605839416058393,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "p3-grounded-context_gru-s42",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+  },
+  {
+    "response_tokens": 4000,
+    "response_ce": 1.0199289398193359,
+    "response_ppl": 2.7729977072448797,
+    "tie_adjusted_candidate_accuracy": 0.40145985401459855,
+    "tied_examples": 0,
+    "records": 137,
+    "run": "p3-grounded-gru-s42",
+    "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit."
+  }
+]

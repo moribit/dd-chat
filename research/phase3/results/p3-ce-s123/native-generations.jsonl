@@ -1,0 +1,50 @@
+{"id": "legacy_ood:greeting-plain", "reply": "I WAS RIGHT BETTER THAN I CAN DO THAT.", "stop": "model", "fp32_reply": "I WAS RIGHT BETTER THAN I CAN DO THAT.", "exact_fp32_match": true}
+{"id": "legacy_ood:greeting-paraphrase", "reply": "OF COURSE. I WILL BE IN THE STATION.", "stop": "model", "fp32_reply": "OF COURSE. I WILL BE IN THE STATION.", "exact_fp32_match": true}
+{"id": "legacy_ood:identity", "reply": "I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "legacy_ood:rain", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "legacy_ood:rain-paraphrase", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "legacy_ood:thanks", "reply": "IT SHOULD BE THERE AND I HAVE TO GO TO THE MONTH.", "stop": "model", "fp32_reply": "IT SHOULD BE THERE AND I HAVE TO GO TO THE PASSPORT.", "exact_fp32_match": false}
+{"id": "legacy_ood:unknown-space", "reply": "YES, I DO. I WAS THERE ANY PARTY IN THE MORNING.", "stop": "model", "fp32_reply": "YES, I DO. I WAS THERE ANY PARTY IN THE MORNING.", "exact_fp32_match": true}
+{"id": "legacy_ood:unknown-room", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "legacy_ood:memory-color", "reply": "I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "legacy_ood:memory-name", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "legacy_ood:trees", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "legacy_ood:lonely", "reply": "WHAT DO YOU NEED TO GO TO THE MONTH.", "stop": "model", "fp32_reply": "WHAT DO YOU NEED TO GO TO THE PASSPORT.", "exact_fp32_match": false}
+{"id": "legacy_ood:lonely-paraphrase", "reply": "NO, I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "NO, I DON'T THINK SO.", "exact_fp32_match": false}
+{"id": "legacy_ood:apple", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "legacy_ood:night", "reply": "WHAT DO YOU WANT TO GO TO THE MONTH.", "stop": "model", "fp32_reply": "WHAT DO YOU WANT TO GO TO THE PASSPORT.", "exact_fp32_match": false}
+{"id": "legacy_ood:play", "reply": "I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "in_domain:domain-dd2-test-32-0-pair0", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "in_domain:domain-dd2-test-383-0-pair0", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "in_domain:domain-dd2-test-741-0-pair2", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "in_domain:domain-dd2-test-505-0-pair0", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "in_domain:domain-dd2-test-67-0-pair2", "reply": "NO, I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "NO, I DON'T THINK SO.", "exact_fp32_match": false}
+{"id": "in_domain:domain-dd2-test-956-0-pair0", "reply": "I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "in_domain:domain-dd2-test-782-0-pair2", "reply": "I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "in_domain:domain-dd2-test-626-0-pair2", "reply": "I WAS A GOOD IDEA.", "stop": "model", "fp32_reply": "I WAS THREE YEARS AND I HAVE TO GO TO THE PASSPORT.", "exact_fp32_match": false}
+{"id": "in_domain:domain-dd2-test-399-0-pair0", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "in_domain:domain-dd2-test-78-0-pair0", "reply": "I WAS THREE YEAR OF THE STREET.", "stop": "model", "fp32_reply": "I WAS THREE YEARS AND I HAVE TO GO TO THE PASSPORT.", "exact_fp32_match": false}
+{"id": "in_domain:domain-dd2-test-466-0-pair2", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I HAVE NO IDEA.", "exact_fp32_match": false}
+{"id": "in_domain:domain-dd2-test-928-0-pair2", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "in_domain:domain-dd2-test-174-0-pair0", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "in_domain:domain-dd2-test-748-0-pair2", "reply": "NO, I DON'T THINK SO.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": false}
+{"id": "in_domain:domain-dd2-test-225-0-pair2", "reply": "NO, I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": false}
+{"id": "in_domain:domain-dd2-test-351-0-pair0", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_source:grounded-020", "reply": "I WAS THREE YEAR AND I HAVE TO DO THAT.", "stop": "model", "fp32_reply": "I WAS THREE YEARS AND I HAVE TO GO TO THE PASSPORT.", "exact_fp32_match": false}
+{"id": "grounded_source:grounded-021", "reply": "I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_source:grounded-022", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_source:grounded-023", "reply": "I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_source:grounded-044", "reply": "I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_source:grounded-045", "reply": "I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_source:grounded-046", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_source:grounded-047", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_source:grounded-052", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_source:grounded-053", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_source:grounded-054", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_source:grounded-055", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_pairs:shoes-wet", "reply": "I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_pairs:shoes-dry", "reply": "I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_pairs:paper-torn", "reply": "NO, I DON'T THINK SO.", "stop": "model", "fp32_reply": "NO, I DON'T THINK SO.", "exact_fp32_match": true}
+{"id": "grounded_pairs:paper-whole", "reply": "NO, I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "NO, I DON'T THINK SO.", "exact_fp32_match": false}
+{"id": "grounded_pairs:chair-broken", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}
+{"id": "grounded_pairs:chair-stable", "reply": "I DON'T KNOW. I HAVE NO IDEA.", "stop": "model", "fp32_reply": "I DON'T KNOW. I HAVE NO IDEA.", "exact_fp32_match": true}

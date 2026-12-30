@@ -1,0 +1,11 @@
+{
+  "response_tokens": 4000,
+  "response_ce": 1.029543312072754,
+  "response_ppl": 2.7997869138050446,
+  "tie_adjusted_candidate_accuracy": 0.48905109489051096,
+  "tied_examples": 0,
+  "records": 137,
+  "run": "p3-frozen-a01-s42",
+  "note": "Final per-token PPL; training selection logs used batch-weighted CE. Exact retrieval ties receive fractional credit, not argmax-position credit.",
+  "frozen_decoder_original_blocks_bit_identical": true
+}

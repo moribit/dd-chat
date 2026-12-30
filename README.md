@@ -6,6 +6,12 @@ Research goal: **Small model. Small device. Real conversation.**
 
 The first executable pipeline trains a character GRU, exports INT8 weights and generates characters through Zinn on an offline Pure Zig CLI. **Current pilot models do not produce reliable, meaningful conversation.** They are numerical/integration baselines, not a finished chat product. There are no hardcoded replies, inference APIs or cloud models. Mo-Bus is a future integration target; dd-chat is independent of its firmware.
 
+## Conditional-generation follow-up
+
+[Phase 3](research/phase3/README.md) adds 12 controlled fine-tuning experiments, a short-QA curriculum and explicitly separate grounding exercises. All 2,800 FP32 replies are retained. On the same legacy 16 questions and two training seeds, exploratory **greedy-only, model-based review** gives fluency 1.44→1.84 and relevance 0.09→0.44 for the CE curriculum; model-stop rate rises 82.0%→95.3%. These are not human scores or a successful conversation result: 65.6% of greedy replies remain unrelated, emotional support regresses, and all greedy reversal pairs fail.
+
+The old model files/defaults and Zinn are unchanged. [New INT8 references](models/phase3/README.md) are optional research artifacts, with native outputs audited separately because FP32/INT8 sentences often differ. Stronger contrastive loss and larger context prototypes did not yield a reproducible semantic benefit. See [full comparisons, failures and reproduction](research/phase3/README.md).
+
 ## Phase 2 quality research
 
 The [Phase 2 study](research/phase2/README.md) preserves the original baseline and adds 24 FP32 training experiments: data scale, loss/history/scheduler/dropout/embedding studies and GRU64/128/256 with two training seeds. All 1,728 fixed-suite outputs are saved; 448 have explicitly model-based, non-blinded review ratings, **not human scores**.

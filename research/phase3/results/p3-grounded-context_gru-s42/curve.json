@@ -1,0 +1,155 @@
+[
+  {
+    "epoch": 1,
+    "loss": 0.9531562069400412,
+    "validation": {
+      "response_ce": 1.1075453412705574,
+      "candidate_ce": 1.0619300379269365,
+      "candidate_accuracy": 0.4420289863710818
+    },
+    "grounded_validation": {
+      "response_ce": 1.0819065570831299,
+      "candidate_ce": 1.047776222229004,
+      "candidate_accuracy": 0.5
+    },
+    "selection": 1.3071119567622311,
+    "lr": 0.001,
+    "seconds": 6.044037625077181
+  },
+  {
+    "epoch": 2,
+    "loss": 0.8213497229286881,
+    "validation": {
+      "response_ce": 1.0978866746460183,
+      "candidate_ce": 1.0535713797030242,
+      "candidate_accuracy": 0.463768115942029
+    },
+    "grounded_validation": {
+      "response_ce": 1.105733871459961,
+      "candidate_ce": 1.1055134534835815,
+      "candidate_accuracy": 0.3333333432674408
+    },
+    "selection": 1.3125245489935944,
+    "lr": 0.001,
+    "seconds": 11.961067000054754
+  },
+  {
+    "epoch": 3,
+    "loss": 0.7545615185479648,
+    "validation": {
+      "response_ce": 1.1022765601890674,
+      "candidate_ce": 1.0645642315132031,
+      "candidate_accuracy": 0.427536231884058
+    },
+    "grounded_validation": {
+      "response_ce": 1.163209080696106,
+      "candidate_ce": 1.2648698091506958,
+      "candidate_accuracy": 0.3333333432674408
+    },
+    "selection": 1.3456556667452273,
+    "lr": 0.001,
+    "seconds": 17.8845211250009
+  },
+  {
+    "epoch": 4,
+    "loss": 0.7107959221132466,
+    "validation": {
+      "response_ce": 1.1107917868572732,
+      "candidate_ce": 1.070157603941102,
+      "candidate_accuracy": 0.4347826095594876
+    },
+    "grounded_validation": {
+      "response_ce": 1.1937271356582642,
+      "candidate_ce": 1.3574482202529907,
+      "candidate_accuracy": 0.25
+    },
+    "selection": 1.3662909820459892,
+    "lr": 0.001,
+    "seconds": 23.80535195802804
+  },
+  {
+    "epoch": 5,
+    "loss": 0.6794948206573236,
+    "validation": {
+      "response_ce": 1.1103453117868174,
+      "candidate_ce": 1.0659223052038662,
+      "candidate_accuracy": 0.46376811680586444
+    },
+    "grounded_validation": {
+      "response_ce": 1.228378176689148,
+      "candidate_ce": 1.5085419416427612,
+      "candidate_accuracy": 0.4166666567325592
+    },
+    "selection": 1.3825462052787558,
+    "lr": 0.001,
+    "seconds": 29.72115608304739
+  },
+  {
+    "epoch": 6,
+    "loss": 0.6366676162989413,
+    "validation": {
+      "response_ce": 1.1081616083780925,
+      "candidate_ce": 1.0671216629553533,
+      "candidate_accuracy": 0.449275363182676
+    },
+    "grounded_validation": {
+      "response_ce": 1.2346343994140625,
+      "candidate_ce": 1.5464993715286255,
+      "candidate_accuracy": 0.4166666567325592
+    },
+    "selection": 1.3848223364871484,
+    "lr": 0.0005,
+    "seconds": 35.62038537499029
+  },
+  {
+    "epoch": 7,
+    "loss": 0.615264394488491,
+    "validation": {
+      "response_ce": 1.111886081488236,
+      "candidate_ce": 1.0651007873424585,
+      "candidate_accuracy": 0.4565217399942702
+    },
+    "grounded_validation": {
+      "response_ce": 1.2663015127182007,
+      "candidate_ce": 1.5944890975952148,
+      "candidate_accuracy": 0.4166666567325592
+    },
+    "selection": 1.40211395457171,
+    "lr": 0.0005,
+    "seconds": 41.54703550005797
+  },
+  {
+    "epoch": 8,
+    "loss": 0.6035834037866749,
+    "validation": {
+      "response_ce": 1.1228766268578128,
+      "candidate_ce": 1.0682123225668203,
+      "candidate_accuracy": 0.449275363182676
+    },
+    "grounded_validation": {
+      "response_ce": 1.3098381757736206,
+      "candidate_ce": 1.6819640398025513,
+      "candidate_accuracy": 0.3333333432674408
+    },
+    "selection": 1.4299998658290807,
+    "lr": 0.0005,
+    "seconds": 47.41582466708496
+  },
+  {
+    "epoch": 9,
+    "loss": 0.5898120171222531,
+    "validation": {
+      "response_ce": 1.1304450950760772,
+      "candidate_ce": 1.0775777619817983,
+      "candidate_accuracy": 0.4565217399942702
+    },
+    "grounded_validation": {
+      "response_ce": 1.3084683418273926,
+      "candidate_ce": 1.6446880102157593,
+      "candidate_accuracy": 0.3333333432674408
+    },
+    "selection": 1.4349722708480945,
+    "lr": 0.0005,
+    "seconds": 53.28998000000138
+  }
+]

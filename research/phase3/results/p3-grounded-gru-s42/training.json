@@ -1,0 +1,63 @@
+{
+  "config": {
+    "name": "p3-grounded-gru-s42",
+    "architecture": "gru",
+    "alpha": 0,
+    "hidden": 128,
+    "seed": 42,
+    "pretrained": "runs/phase2/p2-gru128-n7901-s42/best.pt",
+    "lr": 0.001,
+    "epochs": 40,
+    "patience": 8,
+    "batch_size": 32,
+    "contrast_temperature": 0.2,
+    "grounded_mix": 20
+  },
+  "parameters": 75057,
+  "fp32_parameter_bytes": 300228,
+  "effective_trainable_parameters": 75057,
+  "pretrained_sha256": "3a1cf0e096e21f386c4e8e469b8cec4d005b5e8b3fc6b4c37b4b6919189af63b",
+  "initial_validation": {
+    "response_ce": 1.1081905399543652,
+    "candidate_ce": 1.083477991214697,
+    "candidate_accuracy": 0.39855072463768115
+  },
+  "best_epoch": 4,
+  "executed_epochs": 12,
+  "validation": {
+    "response_ce": 1.0953711133072341,
+    "candidate_ce": 1.0575705300206724,
+    "candidate_accuracy": 0.4202898552884226
+  },
+  "test": {
+    "response_ce": 1.0194379334902242,
+    "candidate_ce": 1.0762215026103668,
+    "candidate_accuracy": 0.40145985575488013
+  },
+  "test_response_ppl": 2.7716364820324553,
+  "unique_training_records": 2520,
+  "grounded_train_records": 72,
+  "grounded_test": {
+    "response_ce": 1.1016284227371216,
+    "candidate_ce": 1.0688166618347168,
+    "candidate_accuracy": 0.3333333432674408
+  },
+  "train_records": 2520,
+  "source_dialogues": 1774,
+  "seconds": 67.15184279205278,
+  "data_sha256": {
+    "train": "179ee596d2b199816641b1adc658b3b95cfb05dd69a42fdb5f0e1b2617de9a8c",
+    "validation": "1ade51386f8c3428b7b0ae20f580ff82e08de573a9de49bfebd98a5affb9a856",
+    "test": "d4e80c429ffdab45ae11dd4feaf03a51553194187aaa05bfcce4bc6b98e60e53"
+  },
+  "torch": "2.16.0",
+  "numpy": "2.6.0",
+  "native_export_supported": true,
+  "training_sampling_exposures_per_epoch": 3888,
+  "grounded_train_families": 18,
+  "grounded_files_sha256": {
+    "grounded-cc0.jsonl": "a2ee296f259ddd81004459aa4caa8b6ce053de8eb196158a39d1f15bf0e44047",
+    "grounded-splits.json": "1e3771c59259d46db43fd3a5af9ca8befb07cfc734cde06deb46ab5019f7429d"
+  },
+  "metadata_correction": "Distinct record and original-dialogue counts separated from repeated sampling exposures; numerical training results unchanged."
+}

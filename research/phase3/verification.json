@@ -1,0 +1,24 @@
+{
+  "baseline": "phase2-baseline db29d8b",
+  "new_training_runs": 12,
+  "evaluated_models_with_baselines": 14,
+  "fp32_generated_replies": 2800,
+  "native_generated_replies": 100,
+  "reply_replay": "all28 FP32 generation files identical on replay",
+  "assistant_reviewed_outputs": 216,
+  "human_reviewed_outputs": 0,
+  "python_tests": 15,
+  "zig_tests": 6,
+  "integer_traces": "Zig/C/Python64-step logits and states identical on old and new models; ASan/UBSan PASS",
+  "new_zinn_operations": 0,
+  "zinn_commit_unchanged": "759525e4ebb18d5b664ac73d4193b6e04e10e6e3",
+  "conversational_success": false,
+  "unverified": [
+    "human/blinded quality evaluation",
+    "full semantic scoring of all sampled replies",
+    "INT8 semantic quality",
+    "MPS",
+    "remote CI/Linux",
+    "ESP32-S3 hardware timing/RAM/power"
+  ]
+}

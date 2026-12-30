@@ -1,0 +1,21 @@
+{
+  "run": "p3-context-contrast-s42",
+  "checkpoint_sha256": "bf4bf90188fcd40fffbbfdc4d1136de4177c7d6c4ebf58c31ed43fa4a4cda13b",
+  "old_suite_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "in_domain_suite_sha256": "6c662aaaf0779f54af46d5b80ca33e571ba2ee7443623251c43b9ef30d5d2d8f",
+  "count": 128,
+  "suites": {
+    "legacy_ood": {
+      "count": 64,
+      "model_stop_rate": 0.921875,
+      "unique_greedy_replies": 9
+    },
+    "in_domain": {
+      "count": 64,
+      "model_stop_rate": 0.890625,
+      "unique_greedy_replies": 7
+    }
+  },
+  "semantic_scores": null,
+  "human_review": false
+}

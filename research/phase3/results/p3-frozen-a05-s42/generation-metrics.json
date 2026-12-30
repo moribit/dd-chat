@@ -1,0 +1,21 @@
+{
+  "run": "p3-frozen-a05-s42",
+  "checkpoint_sha256": "fdb960b36df3a50af4b12000f2aa72a67cef4e258b90edb72837b7d9ce7259bd",
+  "old_suite_sha256": "6df14576926ea8ec9b5ff858e9babc993ae116c8ea022e56a604437821ac2035",
+  "in_domain_suite_sha256": "6c662aaaf0779f54af46d5b80ca33e571ba2ee7443623251c43b9ef30d5d2d8f",
+  "count": 128,
+  "suites": {
+    "legacy_ood": {
+      "count": 64,
+      "model_stop_rate": 0.859375,
+      "unique_greedy_replies": 14
+    },
+    "in_domain": {
+      "count": 64,
+      "model_stop_rate": 0.859375,
+      "unique_greedy_replies": 15
+    }
+  },
+  "semantic_scores": null,
+  "human_review": false
+}

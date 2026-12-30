@@ -18,7 +18,7 @@ jobs:
       - run: zig fmt --check build.zig build.zig.zon src
       - run: zig build test --summary all
       - run: zig build -Doptimize=fast
-      - run: python scripts/verify.py --model models/phase2/gru64-s42.zinn --model models/phase2/gru128-s42.zinn --model models/phase2/gru256-s42.zinn
+      - run: python scripts/verify.py --model models/phase2/gru64-s42.zinn --model models/phase2/gru128-s42.zinn --model models/phase2/gru256-s42.zinn --model models/phase3/ce-gru128-s42.zinn --model models/phase3/ce-gru128-s123.zinn
         env:
           SANITIZE: '1'
       - run: zig build --build-file deps/zinn/build.zig test --summary all

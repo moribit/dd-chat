@@ -1,0 +1,48 @@
+{
+  "config": {
+    "name": "p3-ce-s123",
+    "architecture": "gru",
+    "alpha": 0,
+    "hidden": 128,
+    "seed": 123,
+    "pretrained": "runs/phase2/p2-gru128-n7901-s123/best.pt",
+    "lr": 0.001,
+    "epochs": 30,
+    "patience": 7,
+    "batch_size": 32,
+    "contrast_temperature": 0.2
+  },
+  "parameters": 75057,
+  "fp32_parameter_bytes": 300228,
+  "effective_trainable_parameters": 75057,
+  "pretrained_sha256": "79215654f3f8cc7a9053ccbdf121efb4aea893b199cbddb307fb3eb23111504a",
+  "initial_validation": {
+    "response_ce": 1.11366397574328,
+    "candidate_ce": 1.0860686958699985,
+    "candidate_accuracy": 0.3768115946348163
+  },
+  "best_epoch": 5,
+  "executed_epochs": 12,
+  "validation": {
+    "response_ce": 1.0776112425154534,
+    "candidate_ce": 1.0813747057016345,
+    "candidate_accuracy": 0.427536231884058
+  },
+  "test": {
+    "response_ce": 1.011665427771798,
+    "candidate_ce": 1.0955193129769207,
+    "candidate_accuracy": 0.40145985412336616
+  },
+  "test_response_ppl": 2.7501774249799467,
+  "train_records": 2448,
+  "source_dialogues": 1774,
+  "seconds": 53.41166770795826,
+  "data_sha256": {
+    "train": "179ee596d2b199816641b1adc658b3b95cfb05dd69a42fdb5f0e1b2617de9a8c",
+    "validation": "1ade51386f8c3428b7b0ae20f580ff82e08de573a9de49bfebd98a5affb9a856",
+    "test": "d4e80c429ffdab45ae11dd4feaf03a51553194187aaa05bfcce4bc6b98e60e53"
+  },
+  "torch": "2.16.0",
+  "numpy": "2.6.0",
+  "native_export_supported": true
+}
