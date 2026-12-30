@@ -17,3 +17,4 @@
 /research/phase2/*.pt
 
 /datasets/phase3/*.jsonl
+!/datasets/phase3/grounded-cc0.jsonl

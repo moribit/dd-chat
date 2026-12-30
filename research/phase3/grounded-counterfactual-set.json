@@ -1,0 +1,53 @@
+{
+  "purpose": "paired fact interventions on wholly held-out object families; auxiliary grounding, not open-ended conversation",
+  "items": [
+    {
+      "id": "shoes-wet",
+      "history": [],
+      "prompt": "THE SHOES ARE WET. ARE THEY WET?",
+      "expected_first_word": "YES",
+      "pair": "shoes",
+      "criterion": "Answer the explicit fact correctly, without contradicting it."
+    },
+    {
+      "id": "shoes-dry",
+      "history": [],
+      "prompt": "THE SHOES ARE DRY. ARE THEY WET?",
+      "expected_first_word": "NO",
+      "pair": "shoes",
+      "criterion": "Answer the explicit fact correctly, without contradicting it."
+    },
+    {
+      "id": "paper-torn",
+      "history": [],
+      "prompt": "THE PAPER IS TORN. IS IT TORN?",
+      "expected_first_word": "YES",
+      "pair": "paper",
+      "criterion": "Answer the explicit fact correctly, without contradicting it."
+    },
+    {
+      "id": "paper-whole",
+      "history": [],
+      "prompt": "THE PAPER IS WHOLE. IS IT TORN?",
+      "expected_first_word": "NO",
+      "pair": "paper",
+      "criterion": "Answer the explicit fact correctly, without contradicting it."
+    },
+    {
+      "id": "chair-broken",
+      "history": [],
+      "prompt": "THE CHAIR IS BROKEN. CAN I USE IT?",
+      "expected_first_word": "NO",
+      "pair": "chair",
+      "criterion": "Answer the explicit fact correctly, without contradicting it."
+    },
+    {
+      "id": "chair-stable",
+      "history": [],
+      "prompt": "THE CHAIR IS STABLE. CAN I USE IT?",
+      "expected_first_word": "YES",
+      "pair": "chair",
+      "criterion": "Answer the explicit fact correctly, without contradicting it."
+    }
+  ]
+}

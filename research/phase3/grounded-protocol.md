@@ -1,0 +1,7 @@
+# Explicit grounding curriculum, fixed before its training
+
+Add96 explicitly authored mini-dialogues in24 named object/action families, with opposite facts and short responses. They are auxiliary causal/compositional exercises, **not96 additional natural source conversations and not mass template expansion**. Surface forms are written explicitly; there is no Cartesian generation script. They are assistant-authored under CC0, not independently human-rated.
+
+Freeze18/3/3 whole-family train/validation/test splits(72/12/12 records). No old or in-domain evaluation question is copied into this corpus. All text passes the unchanged old reserved-category screen. The test is an auxiliary grounding diagnostic, not a replacement for either existing suite or proof of open-domain dialogue. Similar grammatical/predicate forms across different objects are intentional compositional transfer; do not call this an entirely disjoint semantic-task evaluation.
+
+Mix72 unique training examples with explicit sampling weight20 alongside2448 human short-QA records; report unique counts separately from optimization exposures. Compare unchanged one-layer GRU128 and constant-context GRU prototypes, same initial checkpoint. CE-only avoids false negatives from repeated sampling. Select by0.5*real-validation CE +0.5*grounded-validation CE +0.2*real candidate CE; do not select on any test generation. Keep all failures and all fixed-suite outputs. An improvement on grounding alone does not meet the original conversation thresholds.
