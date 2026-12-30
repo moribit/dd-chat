@@ -1,0 +1,13 @@
+{
+  "name": "p3-contrast-s123",
+  "architecture": "gru",
+  "alpha": 0.5,
+  "hidden": 128,
+  "seed": 123,
+  "pretrained": "runs/phase2/p2-gru128-n7901-s123/best.pt",
+  "lr": 0.001,
+  "epochs": 30,
+  "patience": 7,
+  "batch_size": 32,
+  "contrast_temperature": 0.2
+}

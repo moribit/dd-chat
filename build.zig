@@ -11,6 +11,9 @@ pub fn build(b: *std.Build) void {
     trace_module.addImport("zinn", dep.module("zinn_infer"));
     const trace = b.addExecutable(.{ .name = "dd-trace", .root_module = trace_module });
     b.installArtifact(trace);
+    const evaluator_module = b.createModule(.{ .root_source_file = b.path("src/evaluate.zig"), .target = target, .optimize = optimize });
+    evaluator_module.addImport("zinn", dep.module("zinn_infer"));
+    b.installArtifact(b.addExecutable(.{ .name = "dd-evaluate", .root_module = evaluator_module }));
     const run = b.addRunArtifact(exe);
     run.addPassthruArgs();
     b.step("run", "Run offline chat").dependOn(&run.step);

@@ -1,0 +1,17 @@
+{
+  "name": "p3-first-gru-s42",
+  "architecture": "gru",
+  "alpha": 0,
+  "hidden": 128,
+  "seed": 42,
+  "pretrained": "runs/phase2/p2-gru128-n7901-s42/best.pt",
+  "lr": 0.0005,
+  "epochs": 300,
+  "patience": 60,
+  "batch_size": 32,
+  "contrast_temperature": 0.2,
+  "grounded_mix": 1,
+  "grounded_only": true,
+  "grounded_first_weight": 2,
+  "first_selection": true
+}

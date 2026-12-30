@@ -1,0 +1,41 @@
+{
+  "purpose": "balanced paired validation on validation families only; never test families",
+  "items": [
+    {
+      "id": "grounded-val-ROOM-DARK",
+      "history": [],
+      "prompt": "THE ROOM IS DARK. IS IT DARK?",
+      "reply": "YES."
+    },
+    {
+      "id": "grounded-val-ROOM-BRIGHT",
+      "history": [],
+      "prompt": "THE ROOM IS BRIGHT. IS IT DARK?",
+      "reply": "NO."
+    },
+    {
+      "id": "grounded-val-BOX-EMPTY",
+      "history": [],
+      "prompt": "THE BOX IS EMPTY. IS IT EMPTY?",
+      "reply": "YES."
+    },
+    {
+      "id": "grounded-val-BOX-FULL",
+      "history": [],
+      "prompt": "THE BOX IS FULL. IS IT EMPTY?",
+      "reply": "NO."
+    },
+    {
+      "id": "grounded-val-DESK-MESSY",
+      "history": [],
+      "prompt": "THE DESK IS MESSY. IS IT MESSY?",
+      "reply": "YES."
+    },
+    {
+      "id": "grounded-val-DESK-TIDY",
+      "history": [],
+      "prompt": "THE DESK IS TIDY. IS IT MESSY?",
+      "reply": "NO."
+    }
+  ]
+}

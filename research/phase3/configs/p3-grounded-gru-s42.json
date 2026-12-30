@@ -1,0 +1,14 @@
+{
+  "name": "p3-grounded-gru-s42",
+  "architecture": "gru",
+  "alpha": 0,
+  "hidden": 128,
+  "seed": 42,
+  "pretrained": "runs/phase2/p2-gru128-n7901-s42/best.pt",
+  "lr": 0.001,
+  "epochs": 40,
+  "patience": 8,
+  "batch_size": 32,
+  "contrast_temperature": 0.2,
+  "grounded_mix": 20
+}
